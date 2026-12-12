@@ -1,6 +1,6 @@
 # SDD Session Checklist
 
-Usar en cada sesión. Marcar solo hechos verificados; indicar “No aplica” con motivo cuando corresponda. Commit, archive, Jira y push requieren autorización disponible.
+Usar en cada sesión. Marcar solo hechos verificados; indicar “No aplica” con motivo cuando corresponda. Commit, archive y push requieren autorización disponible. Jira es registro histórico y no requiere acciones.
 
 ## Inicio
 
@@ -11,7 +11,7 @@ Usar en cada sesión. Marcar solo hechos verificados; indicar “No aplica” co
 - [ ] SDD-PROGRESS leído
 - [ ] MVP spec leída
 - [ ] OpenSpec activo identificado
-- [ ] Jira identificado
+- [ ] Change OpenSpec relacionado identificado
 
 ## Durante
 
@@ -25,7 +25,8 @@ Usar en cada sesión. Marcar solo hechos verificados; indicar “No aplica” co
 
 - [ ] QA aprobada
 - [ ] SDD actualizado
-- [ ] Jira actualizado
+- [ ] SDD-PROGRESS actualizado con evidencia; roadmap actualizado si cambiaron pendientes/prioridades
+- [ ] Referencia Git/commit registrada cuando esté disponible
 - [ ] Commit funcional
 - [ ] OpenSpec archive
 - [ ] Commit archive

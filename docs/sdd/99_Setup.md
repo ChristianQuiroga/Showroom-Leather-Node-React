@@ -106,7 +106,7 @@ Verificar que los cambios finales no rompan:
 - [ ] regression verde;
 - [ ] secretos protegidos;
 - [ ] README actualizado;
-- [ ] Jira actualizado;
+- [ ] OpenSpec, SDD-PROGRESS y referencias Git/GitHub actualizados con el estado y evidencia;
 - [ ] deuda MVP v2 separada.
 
 ## 9. Regla de scope

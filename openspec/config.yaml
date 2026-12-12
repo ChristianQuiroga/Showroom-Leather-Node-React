@@ -19,7 +19,11 @@ context: |
   - Images: Cloudinary.
   - Backend testing: Jest + Supertest.
   - Version control: Git/GitHub.
-  - Project management: Jira.
+  - Change/spec/task management: OpenSpec.
+  - Progress and validation evidence: docs/sdd/SDD-PROGRESS.md.
+  - Backlog and priorities: docs/sdd/02_Product_Roadmap.md.
+  - Versioning and change traceability: Git/GitHub.
+  - Jira: historical record only; no active workflow dependency.
 
   Existing project documentation:
   - docs/sdd/MVP-V1-FINAL-SPEC.md is the main MVP specification.
@@ -34,7 +38,7 @@ context: |
 
   Development workflow:
   Requirement -> Current State -> Gap Analysis -> Implementation Plan ->
-  Implement -> Verify -> Regression -> Update Spec/Jira -> Commit.
+  Implement -> Verify -> Regression -> Update OpenSpec/SDD-PROGRESS/Roadmap -> Commit.
 
   OpenSpec role:
   - OpenSpec documents and manages each concrete change.
@@ -57,7 +61,7 @@ rules:
   proposal:
     - Clearly state the problem, expected outcome, scope, and why the change is needed.
     - Include explicit Non-goals to prevent scope creep.
-    - Identify the related Jira work item when one exists.
+    - Link the change to its OpenSpec name and record Git references as they become available. Jira references, if encountered, are historical only.
     - Reuse existing project decisions unless the proposal explicitly changes one.
     - Do not propose unrelated refactors or new features.
 
@@ -82,7 +86,7 @@ rules:
     - Order tasks by dependency.
     - Keep each task small enough to complete and verify in one work session.
     - Include implementation, automated verification, manual QA, documentation, and regression tasks when applicable.
-    - Include updating docs/sdd/SDD-PROGRESS.md and Jira before final commit.
+    - Include updating docs/sdd/SDD-PROGRESS.md and the roadmap when status, evidence, pending work, or priorities change. Do not require Jira updates.
     - Do not include unrelated cleanup or refactors.
     - Do not create a commit task until implementation and verification are complete.
 
@@ -106,6 +110,6 @@ operations:
     guidance:
       - Archive only after implementation, verification, regression, and manual QA are complete.
       - Confirm docs/sdd/SDD-PROGRESS.md reflects the final result.
-      - Confirm the related Jira work item reflects the final state.
+      - Confirm OpenSpec tasks and docs/sdd/SDD-PROGRESS.md reflect the verified final state; record the relevant Git commit/reference. Jira is not part of archive readiness.
       - Summarize what shipped, important decisions, and remaining technical debt.
       - Keep future improvements outside the archived MVP change unless they were part of its approved scope.

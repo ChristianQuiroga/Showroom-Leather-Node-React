@@ -2,10 +2,10 @@
 
 ## Fuente de verdad
 
-1. Repositorio Git local / GitHub: fuente técnica definitiva.
-2. `docs/sdd`: fuente documental del proyecto.
-3. OpenSpec: contrato de cada cambio.
-4. Jira: gestión de work items y trazabilidad.
+1. Repositorio Git local / GitHub: fuente técnica definitiva y versionado.
+2. OpenSpec: fuente principal del contrato, alcance, criterios y tareas de cada change.
+3. `docs/sdd`: fuente documental; `SDD-PROGRESS.md` registra avances/evidencias y el roadmap gestiona pendientes/prioridades.
+4. Jira: registro histórico únicamente; no es requisito operativo ni fuente vigente de gestión.
 5. Conversaciones ChatGPT: solo contexto auxiliar.
 
 - GitHub es la única fuente remota oficial.
@@ -28,9 +28,9 @@ Comprobar también `git status`, la rama actual, el último commit, origin, el u
 
 ## Workflow obligatorio
 
-Requirement → Current State → Gap Analysis → OpenSpec → Review → Implementation → Automated Tests → Manual QA → SDD/Jira update → Commit → OpenSpec archive → Archive commit → Push
+Requirement → Current State → Gap Analysis → OpenSpec → Review → Implementation → Automated Tests → Manual QA → SDD-PROGRESS/Roadmap update → Commit → OpenSpec archive → Archive commit → Push
 
-OpenSpec debe aprobarse antes de implementar. La validación de la CLI comprueba la estructura; no sustituye la revisión y aprobación del contrato. Identificar el work item de Jira y documentar criterios de aceptación y alcance antes de implementar.
+OpenSpec debe aprobarse antes de implementar. La validación de la CLI comprueba la estructura; no sustituye la revisión y aprobación del contrato. Documentar alcance y criterios de aceptación en OpenSpec antes de implementar. Registrar avances y evidencias en `docs/sdd/SDD-PROGRESS.md`, y prioridades pendientes en el roadmap. Jira se conserva solo como registro histórico.
 
 Cada paso se ejecuta dentro de la autorización de la tarea. Este flujo no autoriza por sí solo actualizaciones de Jira, commits, archive o push. Si una etapa no aplica, documentar el motivo; no marcarla como ejecutada.
 
@@ -56,7 +56,7 @@ Ningún nivel autoriza automáticamente commit o push. Las transiciones y operac
 
 Los modos detallados `ANALYZE`, `SPEC`, `IMPLEMENT`, `COMMIT`, `ARCHIVE` y `PUSH` se usan dentro de FULL o cuando el developer los solicite explícitamente. Las reglas específicas de cada uno están debajo.
 
-Las conversaciones ChatGPT siguen siendo contexto auxiliar; el repositorio Git/GitHub, `docs/sdd`, OpenSpec y Jira continúan siendo las fuentes formales según sus responsabilidades.
+Las conversaciones ChatGPT siguen siendo contexto auxiliar. El repositorio Git/GitHub, OpenSpec y `docs/sdd` son las fuentes formales según sus responsabilidades; Jira es exclusivamente histórico.
 
 ### ANALYZE
 
@@ -123,4 +123,4 @@ Cada ejemplo representa una instrucción independiente del developer, no una sec
 - Nunca modificar o borrar archivos untracked sin autorización. Preservar también cambios locales ajenos a la tarea y excluirlos de los commits.
 - Revisar el diff y ejecutar `git diff --check` antes del commit.
 - Separar el commit funcional del commit que registra el archive y la sincronización de specs. Revisar los archivos generados por el archive antes de incluirlos.
-- No declarar Jira actualizado, QA aprobado, commit, archive o push sin evidencia de ejecución o confirmación explícita del responsable.
+- No declarar QA aprobado, commit, archive o push sin evidencia de ejecución o confirmación explícita del responsable. No realizar actualizaciones operativas en Jira.

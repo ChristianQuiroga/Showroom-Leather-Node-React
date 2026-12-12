@@ -17,4 +17,4 @@ React/Vite y estilos; `GET /api/contact` y middleware de `POST /api/auth/login` 
 
 ## Traceability
 
-Implementación en `feature/showroom-artesanal-ui`; evidencia en `docs/sdd/SDD-PROGRESS.md`. Jira: work item aún no identificado. Completar la revisión y QA pendiente antes de archivar.
+Implementación en `feature/showroom-artesanal-ui`; la trazabilidad se mantiene en este change, `docs/sdd/SDD-PROGRESS.md` y Git/GitHub. En la revisión original no se identificó un work item Jira; desde la decisión metodológica vigente el 2026-12-11, Jira es registro histórico y no bloquea este change. Completar la revisión y QA pendiente antes de archivar.

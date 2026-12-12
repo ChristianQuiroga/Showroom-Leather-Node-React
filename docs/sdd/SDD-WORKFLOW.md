@@ -11,8 +11,9 @@ Este flujo organiza cambios verificables y reutilizables mediante Spec-Driven De
 | VS Code / Developer | Ejecución local, revisión de código, QA manual y aprobación funcional. |
 | OpenSpec | Contrato de cambio: propuesta, diseño, specs y tareas. |
 | SDD-PROGRESS | Historial y estado real del proyecto, con evidencia y pendientes. |
-| Jira | Gestión y trazabilidad de work items. |
-| Git / GitHub | Evidencia técnica y versionado; GitHub es la única fuente remota oficial. |
+| Roadmap | Backlog y prioridades pendientes. |
+| Git / GitHub | Versionado y trazabilidad de cambios; GitHub es la única fuente remota oficial. |
+| Jira | Registro histórico exclusivamente; no se usa para gestionar trabajo activo. |
 
 ## Arquitectura objetivo
 
@@ -29,18 +30,18 @@ Local Git repository
  ChatGPT  Codex
 ```
 
-`docs/sdd` permanece como documentación fuente dentro del repositorio, OpenSpec como contrato de cambios y Jira como gestión. ChatGPT y Codex deben distinguir el contenido publicado en GitHub de los cambios y commits locales pendientes de push.
+`docs/sdd` permanece como documentación fuente dentro del repositorio: SDD-PROGRESS registra avances y evidencias, y el roadmap gestiona pendientes y prioridades. OpenSpec es el contrato y registro principal de changes/tareas. Git/GitHub conserva versionado y trazabilidad. Jira es histórico. ChatGPT y Codex deben distinguir el contenido publicado en GitHub de los cambios y commits locales pendientes de push.
 
 ## Flujo estándar
 
-Requirement → Repo inspection → Gap Analysis → Jira → OpenSpec proposal/design/spec/tasks → Review → Implementation → Automated verification → Manual QA → Documentation → Jira Done → Functional commit → OpenSpec archive → Archive commit → Push
+Requirement → Repo inspection → Gap Analysis → OpenSpec proposal/design/spec/tasks → Review → Implementation → Automated verification → Manual QA → SDD-PROGRESS/Roadmap update → Functional commit → OpenSpec archive → Archive commit → Push
 
 1. Definir el requisito, inspeccionar el repositorio y comunicar el Current State. Comparar el comportamiento actual con el esperado para identificar el gap.
-2. Identificar o crear el work item de Jira cuando esté autorizado. Preparar OpenSpec con alcance, exclusiones y criterios de aceptación verificables.
+2. Preparar OpenSpec con alcance, exclusiones, criterios de aceptación y tareas verificables. Registrar prioridades en el roadmap cuando corresponda.
 3. Revisar y aprobar el contrato antes de implementar. La validación OpenSpec no reemplaza la aprobación funcional del developer.
 4. Implementar solo lo aprobado. No introducir features en bugfixes ni refactors ajenos. Si aparece alcance adicional, informarlo y obtener autorización antes de incorporarlo.
 5. Ejecutar las verificaciones automatizadas pertinentes y registrar resultados. Realizar QA manual cuando aplique, con aprobación del developer antes del commit funcional.
-6. Actualizar la documentación y SDD-PROGRESS con hechos comprobados. Actualizar Jira y moverlo a Done cuando se cumplan los criterios; no inferir una actualización externa a partir de un archivo local.
+6. Actualizar SDD-PROGRESS con hechos y evidencias comprobados, y el roadmap si cambian pendientes o prioridades. Mantener OpenSpec coherente con el estado verificado. Jira se conserva como registro histórico y no requiere actualizaciones.
 7. Revisar el diff, excluir archivos ajenos y ejecutar `git diff --check`. Crear el commit funcional autorizado.
 8. Archivar OpenSpec y sincronizar las specs principales correspondientes. Revisar y validar los cambios generados; registrarlos en un commit de archive separado, cuando esté autorizado.
 9. Hacer push cuando esté autorizado y revisar el estado final de la rama y del working tree.
@@ -55,7 +56,7 @@ El workflow tiene dos niveles. `LIGHT` cubre cambios pequeños, localizados y de
 
 Los modos detallados `ANALYZE`, `SPEC`, `IMPLEMENT`, `COMMIT`, `ARCHIVE` y `PUSH` se aplican dentro de `FULL` o cuando el developer los solicite explícitamente. Sus reglas operativas se mantienen en la sección siguiente.
 
-Las conversaciones ChatGPT siguen siendo contexto auxiliar; el repositorio Git/GitHub, `docs/sdd`, OpenSpec y Jira continúan siendo las fuentes formales según sus responsabilidades.
+Las conversaciones ChatGPT siguen siendo contexto auxiliar; el repositorio Git/GitHub, OpenSpec, SDD-PROGRESS y el roadmap son las fuentes formales según sus responsabilidades. Jira es exclusivamente histórico.
 
 ### ANALYZE
 
@@ -115,11 +116,13 @@ Cada ejemplo representa una instrucción independiente del developer, no una sec
 
 Prioridad de consulta:
 
-1. Repositorio Git local / GitHub: evidencia técnica definitiva del comportamiento implementado.
-2. `docs/sdd`: documentación del proyecto; SDD-PROGRESS registra el estado y MVP-V1-FINAL-SPEC define el alcance del MVP.
-3. OpenSpec: contrato aprobado de cada cambio.
-4. Jira: gestión y trazabilidad del trabajo.
-5. Conversaciones ChatGPT: solo contexto auxiliar.
+1. Repositorio Git local: evidencia técnica definitiva del comportamiento implementado.
+2. OpenSpec: contrato aprobado, alcance, criterios y tareas de cada change.
+3. `docs/sdd`: SDD-PROGRESS registra el estado/evidencias y MVP-V1-FINAL-SPEC define el alcance del MVP.
+4. Roadmap: backlog y prioridades pendientes.
+5. Git/GitHub: versionado y trazabilidad de cambios; GitHub es la fuente remota oficial.
+6. Jira: registro histórico exclusivamente.
+7. Conversaciones ChatGPT: solo contexto auxiliar.
 
 La prioridad no convierte un comportamiento incorrecto del código en una decisión aprobada. Si el código, las specs y la documentación divergen, informar la diferencia entre estado actual y esperado antes de decidir una corrección. No asumir decisiones provenientes solamente de conversaciones de ChatGPT.
 
@@ -159,7 +162,7 @@ Antes de trabajar:
 - Comprobar la branch actual.
 - Identificar el último commit.
 - Revisar origin, upstream y ahead/behind según la sección Estado local vs remoto.
-- Identificar el work item de Jira y la autorización disponible.
+- Identificar el change OpenSpec relacionado y las autorizaciones disponibles.
 - Leer el código relacionado e informar Current State antes de proponer cambios.
 
 El script de consulta se ejecuta desde la raíz:
@@ -176,8 +179,8 @@ Solo usa PowerShell y el Git ya instalado para trabajar con el repositorio. No r
 - [ ] Implementación dentro del scope.
 - [ ] Tests verdes y resultados registrados.
 - [ ] QA manual aprobado si aplica.
-- [ ] Jira actualizado.
-- [ ] SDD-PROGRESS actualizado.
+- [ ] OpenSpec y SDD-PROGRESS reflejan el estado verificado; roadmap actualizado si cambió el backlog.
+- [ ] Roadmap actualizado si cambiaron pendientes o prioridades.
 - [ ] Commit funcional creado y revisado.
 - [ ] OpenSpec archivado y specs sincronizadas y validadas.
 - [ ] Commit archive creado y revisado.

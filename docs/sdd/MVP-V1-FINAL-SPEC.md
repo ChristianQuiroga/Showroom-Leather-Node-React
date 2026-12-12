@@ -527,7 +527,7 @@ No quedan asuntos P1 abiertos para el cierre funcional. Limpiar filtros (SL-30),
 - [x] Regression test final pasa.
 - [x] Secretos protegidos.
 - [x] README actualizado.
-- [ ] Jira refleja cierre o deuda diferida.
+- [ ] Jira refleja cierre o deuda diferida. **Criterio histórico del cierre MVP v1; no es un requisito vigente desde 2026-12-11 y no reabre el cierre histórico.**
 
 ### Evidencia de cumplimiento
 
@@ -579,8 +579,8 @@ Probar contra Acceptance Criteria.
 ### Paso 7 — Regression
 Confirmar que no rompimos flujos relacionados.
 
-### Paso 8 — Update Spec/Jira
-Actualizar ticket y spec si cambia una decisión.
+### Paso 8 — Actualizar SDD/OpenSpec
+Actualizar OpenSpec cuando cambien el contrato, alcance o tareas; registrar en `SDD-PROGRESS.md` los avances, decisiones y evidencias. Mantener las referencias Jira existentes como registro histórico, sin nuevas actualizaciones operativas.
 
 ### Paso 9 — Commit
 Commit pequeño, descriptivo y coherente.

@@ -159,7 +159,7 @@ MVP validado contra los acceptance criteria.
 - `.env.example`;
 - instrucciones de ejecución;
 - revisar GitHub;
-- actualizar Jira;
+- actualizar `docs/sdd/SDD-PROGRESS.md`, OpenSpec y las referencias Git/GitHub pertinentes;
 - registrar deuda técnica;
 - separar MVP v2;
 - smoke final.

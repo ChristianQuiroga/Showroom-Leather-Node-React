@@ -1,8 +1,12 @@
 # Showroom Leather — SDD Progress
 
+## Cambio metodológico — 2026-12-11
+
+Jira deja de utilizarse activamente y se conserva exclusivamente como registro histórico. OpenSpec gestiona contratos, changes y tareas; `SDD-PROGRESS.md` registra avances, decisiones y evidencias; `02_Product_Roadmap.md` gestiona backlog y prioridades; Git/GitHub proporciona versionado y trazabilidad. Se mantienen las aprobaciones humanas y los controles de tests, QA, commit, archive y push. Esta decisión no reabre el cierre histórico del MVP v1 ni cambia los estados Jira registrados en las entradas anteriores.
+
 ## Interfaz artesanal y mejoras del showroom — 2026-09-27
 
-**Estado:** cambios aprobados visualmente por el developer en su entorno local; integración preparada en `feature/showroom-artesanal-ui`. No se identificó un work item de Jira para esta ampliación ni se archivó un OpenSpec; quedan pendientes de trazabilidad.
+**Estado:** cambios aprobados visualmente por el developer en su entorno local; integración preparada en `feature/showroom-artesanal-ui`. En la revisión de 2026-09-27 no se identificó un work item Jira. Desde el cambio metodológico del 2026-12-11 Jira no es requisito operativo; la trazabilidad pendiente se gestiona en OpenSpec, SDD-PROGRESS y Git. El OpenSpec continúa activo y sin archivar.
 
 - Portada artesanal, catálogo de seis prendas por página, tarjetas alineadas, foto y enlace de detalle, favoritos persistidos en el navegador y comparación de hasta tres prendas.
 - Administración accesible mediante `#admin`, con gestión de productos como pantalla inicial, navegación activa y títulos de sección. La autenticación JWT y las rutas protegidas siguen en el backend.
@@ -90,11 +94,11 @@
 
 README completado con objetivo, stack, estructura, requisitos, instalación, variables sin secretos, migraciones/unaccent, seed, comandos, tests y estado del MVP. Spec corregida para reflejar la precarga administrativa actual y distinguir evidencia técnica/manual.
 
-Se cierran README, protección de secretos, consistencia UI/PostgreSQL/Cloudinary y la QA funcional consolidada: **20/21 puntos DoD completos**. El único punto sin evidencia formal es el estado de un eventual work item Jira general del MVP; SL-41 sí está confirmado como Done/Listo.
+Se cierran README, protección de secretos, consistencia UI/PostgreSQL/Cloudinary y la QA funcional consolidada: **20/21 puntos DoD completos**, según el registro histórico de cierre. En ese momento el único punto sin evidencia formal era el estado de un eventual work item Jira general del MVP; SL-41 sí estaba confirmado como Done/Listo. El cambio metodológico de 2026-12-11 no reabre ni recalcula ese cierre.
 
 ## Fase actual
 
-MVP v1 — Cerrado funcionalmente; queda solo la trazabilidad de cualquier work item Jira general que exista.
+MVP v1 — Cerrado funcionalmente según evidencia histórica. La decisión metodológica de 2026-12-11 elimina Jira como requisito operativo y no reabre el cierre.
 
 ## Spec principal
 
@@ -109,10 +113,10 @@ MVP v1 — Cerrado funcionalmente; queda solo la trazabilidad de cualquier work 
 5. Implement
 6. Verify
 7. Regression
-8. Update Spec / Jira
+8. Actualizar OpenSpec y SDD-PROGRESS; roadmap si cambia el backlog
 9. Commit
 
-## Work Items
+## Work Items históricos
 
 ### SL-30 — Agregar opción para limpiar filtros
 

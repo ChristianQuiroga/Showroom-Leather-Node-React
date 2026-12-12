@@ -2,7 +2,7 @@
 
 - [x] Preservar el trabajo local y trabajar en `feature/showroom-artesanal-ui`, separada de `main`.
 - [x] Integrar Artesanal en React sin sustituir los servicios.
-- [ ] Identificar el work item Jira; no hay clave confirmada.
+- [ ] Confirmar en la revisión del change que OpenSpec, SDD-PROGRESS y referencias Git/GitHub cubren su trazabilidad; Jira no es requisito activo. Mantener pendiente hasta verificación documentada.
 - [ ] Revisar y aprobar formalmente esta especificación reconstruida. La implementación precedió su incorporación; no se registra aprobación retroactiva.
 
 ## Público
@@ -23,5 +23,5 @@
 
 - [x] Lint y build frontend; prueba focalizada de rate limit; QA manual informada por el developer para filtros, WhatsApp, navegación, presentación y tarjetas.
 - [ ] Suite completa backend en entorno con `DATABASE_URL` y QA manual integral de esta rama, incluidos favoritos/comparación y gestión.
-- [ ] Revisar diff y contrato; registrar Jira solo cuando se identifique.
+- [ ] Revisar diff y contrato; registrar en SDD-PROGRESS las evidencias de revisión y QA, mantener las tareas OpenSpec coherentes y asociar la referencia Git/commit cuando esté disponible. Preservar las menciones Jira existentes como contexto histórico.
 - [ ] Archivar OpenSpec y sincronizar specs únicamente tras revisión y cierre.
