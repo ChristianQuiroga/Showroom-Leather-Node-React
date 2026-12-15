@@ -1,5 +1,14 @@
 # Showroom Leather — SDD Progress
 
+## Validación del formulario administrativo — 2026-12-15
+
+**Estado:** validación de producto alineada al backend; el propietario confirma satisfactorias todas las pruebas manuales administrativas pendientes.
+
+- Se marcaron como obligatorios nombre, categoría, material, color, talle, precio y stock; se validan antes de enviar, con mensajes accesibles por campo. Precio requiere ser mayor que cero y stock un entero no negativo. Se mantiene la validación del backend.
+- QA manual administrativo (publicación/despublicación y visibilidad pública, imágenes, validaciones, categorías y responsive): **PASS, informado por el propietario el 2026-12-15**. Esta aprobación completa las pruebas que se habían detenido por problemas de navegación de Computer Use; queda registrada como confirmación del propietario, no como una nueva ejecución automatizada por el agente.
+- Cleanup de esta sesión mediante servicios del backend sobre la base local `ShowroomLeatherDB`, confirmado por consulta posterior: el producto `QA-TEST-20261215-8742-Producto` queda inactivo y despublicado, y la categoría `QA-TEST-20261215-8742-Categoria-Editada` inactiva. Se preservaron las filas mediante soft-delete; no quedaron recursos de imagen QA.
+- Regresión final del 2026-12-15: backend **5 suites / 72 tests**, frontend lint, build, OpenSpec `validate --all --strict` (**6/6**) y `git diff --check` aprobados. No hubo cambios de dependencias.
+
 ## Fallback de imágenes del catálogo — 2026-12-15
 
 **Estado:** implementado y verificado localmente; sin commit.

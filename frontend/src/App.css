@@ -137,6 +137,9 @@ img { max-width: 100%; }
 .product-form-card label:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: 10px; }
 .product-form-card input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; padding: 0; flex: 0 0 18px; accent-color: var(--accent); }
 .product-form-card textarea { min-height: 110px; resize: vertical; }
+.required-indicator { color: #84281c; font-weight: 700; }
+.required-fields-hint { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; }
+.field-error { color: #84281c; font-size: 0.9rem; }
 .login-card button, .product-form-card button, .product-manager-card button, .category-card button, .image-manager-card button { min-height: 42px; padding: 8px 14px; margin: 3px 5px 3px 0; border: 1px solid var(--line); border-radius: 3px; background: #fffdfa; color: var(--ink); }
 .login-card button[type="submit"], .product-form-card button[type="submit"] { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
 .product-form-card form > button, .product-form-card form > p, .edit-actions { grid-column: 1 / -1; }

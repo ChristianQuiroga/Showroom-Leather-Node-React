@@ -32,6 +32,18 @@ La vista pública SHALL omitir el botón Administrar. `#admin` SHALL abrir el lo
 - **WHEN** el administrador inicia sesión y cambia de sección
 - **THEN** ve el título y sección activa y puede volver a Gestionar productos sin pasar por el hero
 
+### Requirement: Validación del formulario de productos
+
+El formulario administrativo SHALL identificar visualmente como obligatorios el nombre, categoría, material, color, talle, precio y stock. SHALL validar esos campos antes de enviar una petición: la categoría debe estar activa, el precio debe ser mayor que cero y el stock debe ser un entero mayor o igual a cero. SHALL mostrar errores claros junto a cada campo inválido y conservar la validación del backend.
+
+#### Scenario: Guardar un producto incompleto o inválido
+- **WHEN** el administrador omite un campo requerido, ingresa un precio no positivo o un stock no entero/negativo
+- **THEN** el formulario indica los campos que debe corregir y no envía la petición
+
+#### Scenario: Guardar un producto válido
+- **WHEN** el administrador completa los campos requeridos con valores válidos
+- **THEN** el formulario envía el producto y el backend aplica sus validaciones vigentes
+
 ### Requirement: Límite de fallos de login
 
 `POST /api/auth/login` SHALL contar fallos por email normalizado e IP en quince minutos; con cinco fallos por cuenta o treinta por IP SHALL responder 429 con `Retry-After`. Un login exitoso SHALL limpiar los fallos de la cuenta. Los contadores SHALL residir en el proceso del servidor.
