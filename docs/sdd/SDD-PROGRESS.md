@@ -1,5 +1,15 @@
 # Showroom Leather — SDD Progress
 
+## Aislamiento de testing PostgreSQL y Cloudinary — 2026-12-15
+
+**Estado:** configuración, guardias y validación local completadas.
+
+- `backend/.env.test.example` versionable y `backend/.env.test` local ignorado. La contraseña se ingresa únicamente en `DATABASE_URL` del archivo local.
+- `npm test`, `npm run test:migrate` y `npm run test:seed` comparten una guardia que limita localmente la conexión a `showroom_test_user@localhost:5432/showroom_test`; CI admite solo `ci_user@localhost:5432/showroom_ci`. Cloudinary exige marcadores ficticios y rechaza `CLOUDINARY_URL`.
+- GitHub Actions usa los wrappers protegidos para migraciones, seed y suite backend. No se agregaron dependencias.
+- Evidencia: conexión confirmada en `showroom_test` como `showroom_test_user`; cinco migraciones aplicadas; seed completado; backend **5 suites / 72 tests aprobados** tanto en ejecución serial como en `npm test` estándar (igual a CI). Un primer intento detectó email de seed distinto al que usan las pruebas; se alineó `SEED_ADMIN_EMAIL` con CI (`admin@showroom.com`) y se repitió el seed y la suite con éxito.
+- Frontend lint/build, `openspec validate --all --strict`, simulación de guardia CI y `git diff --check`: aprobados. CI no se ejecutó en GitHub. Las pruebas no contactan Cloudinary real; no se declara QA manual. No se modificó la base de desarrollo.
+
 ## Cambio metodológico — 2026-12-11
 
 Jira deja de utilizarse activamente y se conserva exclusivamente como registro histórico. OpenSpec gestiona contratos, changes y tareas; `SDD-PROGRESS.md` registra avances, decisiones y evidencias; `02_Product_Roadmap.md` gestiona backlog y prioridades; Git/GitHub proporciona versionado y trazabilidad. Se mantienen las aprobaciones humanas y los controles de tests, QA, commit, archive y push. Esta decisión no reabre el cierre histórico del MVP v1 ni cambia los estados Jira registrados en las entradas anteriores.
