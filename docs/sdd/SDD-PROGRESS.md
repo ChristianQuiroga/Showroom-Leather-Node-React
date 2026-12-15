@@ -1,5 +1,13 @@
 # Showroom Leather — SDD Progress
 
+## Fallback de imágenes del catálogo — 2026-12-15
+
+**Estado:** implementado y verificado localmente; sin commit.
+
+- Se agregó `ImageWithFallback` y se reutilizó el placeholder artesanal existente en tarjetas, foto principal y miniaturas de galería. La comparación no muestra imágenes y los favoritos usan `ProductCard`, por lo que quedan cubiertos sin lógica duplicada. El fallback es markup local y no vuelve a solicitar otra imagen.
+- QA visual con Computer Use en `Campera clásica premium`: la tarjeta, la foto principal y la miniatura rota muestran “Sin imagen”; la otra imagen de la galería continúa cargando. No se alteraron registros, URLs ni recursos Cloudinary.
+- Validaciones: backend **5 suites / 72 tests aprobados**, frontend lint/build aprobados, `openspec validate --all --strict` (**6/6**) y `git diff --check` aprobados. Sin dependencias nuevas ni cambios de contrato; OpenSpec permanece sin archivar.
+
 ## Aislamiento de testing PostgreSQL y Cloudinary — 2026-12-15
 
 **Estado:** configuración, guardias y validación local completadas.

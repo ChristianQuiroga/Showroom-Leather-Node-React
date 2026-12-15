@@ -1,3 +1,5 @@
+import ImageWithFallback from "./ImageWithFallback.jsx";
+
 const formatPrice = (price) => {
   return Number(price).toLocaleString("es-AR", {
     style: "currency",
@@ -37,12 +39,10 @@ function ProductCard({
       )}
       {onSelect ? (
         <button className="product-card__image-button" type="button" onClick={onSelect} aria-label={`Ver detalle de ${product.name}`}>
-          {product.main_image_url ? <img className="product-card__image" src={product.main_image_url} alt={product.name} /> : <span className="product-card__placeholder">Sin imagen</span>}
+          <ImageWithFallback src={product.main_image_url} alt={product.name} imageClassName="product-card__image" placeholderClassName="product-card__placeholder" />
         </button>
-      ) : product.main_image_url ? (
-        <img className="product-card__image" src={product.main_image_url} alt={product.name} />
       ) : (
-        <div className="product-card__placeholder">Sin imagen</div>
+        <ImageWithFallback src={product.main_image_url} alt={product.name} imageClassName="product-card__image" placeholderClassName="product-card__placeholder" />
       )}
 
       <div className="product-card__content">

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { getProductImages } from "../services/productImageService.js";
 import { getProductById } from "../services/productService.js";
+import ImageWithFallback from "./ImageWithFallback.jsx";
 import WhatsAppIcon from "./WhatsAppIcon.jsx";
 
 const formatPrice = (price) =>
@@ -111,10 +112,11 @@ function ProductDetail({ productId, onBack, backLabel = "Volver a la colección"
         <div className="product-detail__layout">
           <div className="product-detail__media">
             {selectedImage ? (
-              <img
-                className="product-detail__image"
+              <ImageWithFallback
                 src={selectedImage.image_url}
                 alt={selectedImage.alt_text || product.name}
+                imageClassName="product-detail__image"
+                placeholderClassName="product-detail__placeholder"
               />
             ) : (
               <div className="product-detail__placeholder">Sin imagen</div>
@@ -138,7 +140,12 @@ function ProductDetail({ productId, onBack, backLabel = "Volver a la colección"
                       aria-label={`Mostrar imagen ${index + 1}: ${imageAlt}`}
                       aria-pressed={isSelected}
                     >
-                      <img src={image.image_url} alt="" />
+                      <ImageWithFallback
+                        src={image.image_url}
+                        alt={imageAlt}
+                        imageClassName="product-detail__thumbnail-image"
+                        placeholderClassName="product-detail__thumbnail-placeholder"
+                      />
                     </button>
                   );
                 })}
