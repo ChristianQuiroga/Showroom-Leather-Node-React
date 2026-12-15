@@ -17,4 +17,4 @@ React/Vite y estilos; `GET /api/contact` y middleware de `POST /api/auth/login` 
 
 ## Traceability
 
-Implementación en `feature/showroom-artesanal-ui`; la trazabilidad se mantiene en este change, `docs/sdd/SDD-PROGRESS.md` y Git/GitHub. En la revisión original no se identificó un work item Jira; desde la decisión metodológica vigente el 2026-12-11, Jira es registro histórico y no bloquea este change. Completar la revisión y QA pendiente antes de archivar.
+Implementación en `feature/showroom-artesanal-ui`; la trazabilidad se mantiene en este change, `docs/sdd/SDD-PROGRESS.md` y Git/GitHub. El propietario aprobó formalmente la especificación final el 2026-12-15; la revisión y QA quedaron registradas en `docs/sdd/SDD-PROGRESS.md`. Commit funcional: `b064874` (`fix: align product form validation with backend requirements`). En la revisión original no se identificó un work item Jira; desde la decisión metodológica vigente el 2026-12-11, Jira es registro histórico y no bloquea este change.

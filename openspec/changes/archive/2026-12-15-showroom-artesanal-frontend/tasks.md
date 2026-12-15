@@ -2,8 +2,8 @@
 
 - [x] Preservar el trabajo local y trabajar en `feature/showroom-artesanal-ui`, separada de `main`.
 - [x] Integrar Artesanal en React sin sustituir los servicios.
-- [ ] Confirmar en la revisión del change que OpenSpec, SDD-PROGRESS y referencias Git/GitHub cubren su trazabilidad; Jira no es requisito activo. Mantener pendiente hasta verificación documentada.
-- [ ] Revisar y aprobar formalmente esta especificación reconstruida. La implementación precedió su incorporación; no se registra aprobación retroactiva.
+- [x] Confirmar en la revisión del change que OpenSpec, SDD-PROGRESS y referencias Git/GitHub cubren su trazabilidad; Jira no es requisito activo. Revisión registrada en SDD-PROGRESS y enlazada al commit `b064874`.
+- [x] Revisar y aprobar formalmente esta especificación reconstruida. Aprobación formal del propietario informada el 2026-12-15.
 
 ## Público
 
@@ -23,6 +23,6 @@
 ## Verificación y cierre
 
 - [x] Lint y build frontend; prueba focalizada de rate limit; QA manual informada por el developer para filtros, WhatsApp, navegación, presentación y tarjetas.
-- [x] Suite completa backend en entorno con `DATABASE_URL` y QA manual integral de esta rama, incluidos favoritos/comparación y gestión (suite backend aprobada; QA público previo y QA administrativo pendiente confirmado satisfactorio por el propietario el 2026-12-15).
-- [ ] Revisar diff y contrato; registrar en SDD-PROGRESS las evidencias de revisión y QA, mantener las tareas OpenSpec coherentes y asociar la referencia Git/commit cuando esté disponible. Preservar las menciones Jira existentes como contexto histórico.
-- [ ] Archivar OpenSpec y sincronizar specs únicamente tras revisión y cierre.
+- [x] Suite completa backend en entorno con `DATABASE_URL` y QA manual integral de esta rama, incluidos favoritos/comparación y gestión (suite backend aprobada; QA público previo satisfactorio y QA administrativo restante confirmado satisfactorio por el propietario el 2026-12-15).
+- [x] Revisar diff y contrato; registrar en SDD-PROGRESS las evidencias de revisión y QA, mantener las tareas OpenSpec coherentes y asociar la referencia Git/commit cuando esté disponible (`b064874`). Preservar las menciones Jira existentes como contexto histórico.
+- [x] Archivar OpenSpec y sincronizar specs únicamente tras revisión y cierre.

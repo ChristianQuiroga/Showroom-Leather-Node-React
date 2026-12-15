@@ -1,3 +1,7 @@
+## Purpose
+
+Define el comportamiento del catálogo público artesanal y del panel administrativo integrado con los datos y servicios vigentes del showroom.
+
 ## ADDED Requirements
 
 ### Requirement: Catálogo artesanal con datos vigentes

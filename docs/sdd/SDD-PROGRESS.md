@@ -9,6 +9,14 @@
 - Cleanup de esta sesión mediante servicios del backend sobre la base local `ShowroomLeatherDB`, confirmado por consulta posterior: el producto `QA-TEST-20261215-8742-Producto` queda inactivo y despublicado, y la categoría `QA-TEST-20261215-8742-Categoria-Editada` inactiva. Se preservaron las filas mediante soft-delete; no quedaron recursos de imagen QA.
 - Regresión final del 2026-12-15: backend **5 suites / 72 tests**, frontend lint, build, OpenSpec `validate --all --strict` (**6/6**) y `git diff --check` aprobados. No hubo cambios de dependencias.
 
+## Cierre OpenSpec showroom artesanal — 2026-12-15
+
+**Estado:** change aprobado formalmente por el propietario, completado y archivado; specs sincronizadas.
+
+- Aprobación humana final informada el 2026-12-15. Tareas y trazabilidad verificadas; QA administrativo aprobado por el propietario y QA/regresión técnica documentados.
+- Se consolidó `showroom-presentation` en `openspec/specs/showroom-presentation/spec.md`, preservando todos los requisitos y escenarios. Change archivado en `openspec/changes/archive/2026-12-15-showroom-artesanal-frontend/` con todas las tareas completadas.
+- Validación previa al archive: `openspec validate --all --strict` (**7/7**); tras el archive, validación estricta (**6/6 specs**) y `git diff --check` aprobados. Commit funcional de referencia: `b064874`. No se realizó merge ni deploy.
+
 ## Fallback de imágenes del catálogo — 2026-12-15
 
 **Estado:** implementado y verificado localmente; sin commit.
