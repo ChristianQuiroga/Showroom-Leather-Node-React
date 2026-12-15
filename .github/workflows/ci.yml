@@ -70,10 +70,10 @@ jobs:
             await client.end();
           }
           NODE
-      - name: Ejecutar migraciones sin archivo .env
-        run: node ./node_modules/node-pg-migrate/bin/node-pg-migrate up
+      - name: Ejecutar migraciones con guardia de destino
+        run: npm run test:migrate
       - name: Crear datos de prueba
-        run: npm run seed
+        run: npm run test:seed
       # La suite existente simula upload y elimina imágenes con public_id NULL.
       - name: Tests backend
         run: npm test

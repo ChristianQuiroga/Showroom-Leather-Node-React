@@ -1,5 +1,54 @@
 # Showroom Leather — SDD Progress
 
+## Validación del formulario administrativo — 2026-12-15
+
+**Estado:** validación de producto alineada al backend; el propietario confirma satisfactorias todas las pruebas manuales administrativas pendientes.
+
+- Se marcaron como obligatorios nombre, categoría, material, color, talle, precio y stock; se validan antes de enviar, con mensajes accesibles por campo. Precio requiere ser mayor que cero y stock un entero no negativo. Se mantiene la validación del backend.
+- QA manual administrativo (publicación/despublicación y visibilidad pública, imágenes, validaciones, categorías y responsive): **PASS, informado por el propietario el 2026-12-15**. Esta aprobación completa las pruebas que se habían detenido por problemas de navegación de Computer Use; queda registrada como confirmación del propietario, no como una nueva ejecución automatizada por el agente.
+- Cleanup de esta sesión mediante servicios del backend sobre la base local `ShowroomLeatherDB`, confirmado por consulta posterior: el producto `QA-TEST-20261215-8742-Producto` queda inactivo y despublicado, y la categoría `QA-TEST-20261215-8742-Categoria-Editada` inactiva. Se preservaron las filas mediante soft-delete; no quedaron recursos de imagen QA.
+- Regresión final del 2026-12-15: backend **5 suites / 72 tests**, frontend lint, build, OpenSpec `validate --all --strict` (**6/6**) y `git diff --check` aprobados. No hubo cambios de dependencias.
+
+## Cierre OpenSpec showroom artesanal — 2026-12-15
+
+**Estado:** change aprobado formalmente por el propietario, completado y archivado; specs sincronizadas.
+
+- Aprobación humana final informada el 2026-12-15. Tareas y trazabilidad verificadas; QA administrativo aprobado por el propietario y QA/regresión técnica documentados.
+- Se consolidó `showroom-presentation` en `openspec/specs/showroom-presentation/spec.md`, preservando todos los requisitos y escenarios. Change archivado en `openspec/changes/archive/2026-12-15-showroom-artesanal-frontend/` con todas las tareas completadas.
+- Validación previa al archive: `openspec validate --all --strict` (**7/7**); tras el archive, validación estricta (**6/6 specs**) y `git diff --check` aprobados. Commit funcional de referencia: `b064874`. No se realizó merge ni deploy.
+
+## Fallback de imágenes del catálogo — 2026-12-15
+
+**Estado:** implementado y verificado localmente; sin commit.
+
+- Se agregó `ImageWithFallback` y se reutilizó el placeholder artesanal existente en tarjetas, foto principal y miniaturas de galería. La comparación no muestra imágenes y los favoritos usan `ProductCard`, por lo que quedan cubiertos sin lógica duplicada. El fallback es markup local y no vuelve a solicitar otra imagen.
+- QA visual con Computer Use en `Campera clásica premium`: la tarjeta, la foto principal y la miniatura rota muestran “Sin imagen”; la otra imagen de la galería continúa cargando. No se alteraron registros, URLs ni recursos Cloudinary.
+- Validaciones: backend **5 suites / 72 tests aprobados**, frontend lint/build aprobados, `openspec validate --all --strict` (**6/6**) y `git diff --check` aprobados. Sin dependencias nuevas ni cambios de contrato; OpenSpec permanece sin archivar.
+
+## Aislamiento de testing PostgreSQL y Cloudinary — 2026-12-15
+
+**Estado:** configuración, guardias y validación local completadas.
+
+- `backend/.env.test.example` versionable y `backend/.env.test` local ignorado. La contraseña se ingresa únicamente en `DATABASE_URL` del archivo local.
+- `npm test`, `npm run test:migrate` y `npm run test:seed` comparten una guardia que limita localmente la conexión a `showroom_test_user@localhost:5432/showroom_test`; CI admite solo `ci_user@localhost:5432/showroom_ci`. Cloudinary exige marcadores ficticios y rechaza `CLOUDINARY_URL`.
+- GitHub Actions usa los wrappers protegidos para migraciones, seed y suite backend. No se agregaron dependencias.
+- Evidencia: conexión confirmada en `showroom_test` como `showroom_test_user`; cinco migraciones aplicadas; seed completado; backend **5 suites / 72 tests aprobados** tanto en ejecución serial como en `npm test` estándar (igual a CI). Un primer intento detectó email de seed distinto al que usan las pruebas; se alineó `SEED_ADMIN_EMAIL` con CI (`admin@showroom.com`) y se repitió el seed y la suite con éxito.
+- Frontend lint/build, `openspec validate --all --strict`, simulación de guardia CI y `git diff --check`: aprobados. CI no se ejecutó en GitHub. Las pruebas no contactan Cloudinary real; no se declara QA manual. No se modificó la base de desarrollo.
+
+## Cambio metodológico — 2026-12-11
+
+Jira deja de utilizarse activamente y se conserva exclusivamente como registro histórico. OpenSpec gestiona contratos, changes y tareas; `SDD-PROGRESS.md` registra avances, decisiones y evidencias; `02_Product_Roadmap.md` gestiona backlog y prioridades; Git/GitHub proporciona versionado y trazabilidad. Se mantienen las aprobaciones humanas y los controles de tests, QA, commit, archive y push. Esta decisión no reabre el cierre histórico del MVP v1 ni cambia los estados Jira registrados en las entradas anteriores.
+
+## Interfaz artesanal y mejoras del showroom — 2026-09-27
+
+**Estado:** cambios aprobados visualmente por el developer en su entorno local; integración preparada en `feature/showroom-artesanal-ui`. En la revisión de 2026-09-27 no se identificó un work item Jira. Desde el cambio metodológico del 2026-12-11 Jira no es requisito operativo; la trazabilidad pendiente se gestiona en OpenSpec, SDD-PROGRESS y Git. El OpenSpec continúa activo y sin archivar.
+
+- Portada artesanal, catálogo de seis prendas por página, tarjetas alineadas, foto y enlace de detalle, favoritos persistidos en el navegador y comparación de hasta tres prendas.
+- Administración accesible mediante `#admin`, con gestión de productos como pantalla inicial, navegación activa y títulos de sección. La autenticación JWT y las rutas protegidas siguen en el backend.
+- Cinco fallos de login por cuenta o treinta por IP bloquean durante quince minutos con HTTP 429 y `Retry-After`. El contador vive en memoria y no se comparte entre instancias.
+- Enlaces de WhatsApp por producto y contacto general en el pie, con icono verde. La portada usa `frontend/public/assets/hero-artesanal.jpeg`.
+- Verificación de esta integración: frontend `npm run lint` y `npm run build` aprobados; prueba unitaria del límite de login aprobada. Suite completa del backend no ejecutable aquí sin `DATABASE_URL`; QA manual previa del developer confirmó filtros, WhatsApp y navegación visual. No se declara QA de despliegue.
+
 ## Cierre técnico de consistencia de imágenes — 2026-09-23
 
 **Change:** `close-mvp-image-consistency`
@@ -80,11 +129,11 @@
 
 README completado con objetivo, stack, estructura, requisitos, instalación, variables sin secretos, migraciones/unaccent, seed, comandos, tests y estado del MVP. Spec corregida para reflejar la precarga administrativa actual y distinguir evidencia técnica/manual.
 
-Se cierran README, protección de secretos, consistencia UI/PostgreSQL/Cloudinary y la QA funcional consolidada: **20/21 puntos DoD completos**. El único punto sin evidencia formal es el estado de un eventual work item Jira general del MVP; SL-41 sí está confirmado como Done/Listo.
+Se cierran README, protección de secretos, consistencia UI/PostgreSQL/Cloudinary y la QA funcional consolidada: **20/21 puntos DoD completos**, según el registro histórico de cierre. En ese momento el único punto sin evidencia formal era el estado de un eventual work item Jira general del MVP; SL-41 sí estaba confirmado como Done/Listo. El cambio metodológico de 2026-12-11 no reabre ni recalcula ese cierre.
 
 ## Fase actual
 
-MVP v1 — Cerrado funcionalmente; queda solo la trazabilidad de cualquier work item Jira general que exista.
+MVP v1 — Cerrado funcionalmente según evidencia histórica. La decisión metodológica de 2026-12-11 elimina Jira como requisito operativo y no reabre el cierre.
 
 ## Spec principal
 
@@ -99,10 +148,10 @@ MVP v1 — Cerrado funcionalmente; queda solo la trazabilidad de cualquier work 
 5. Implement
 6. Verify
 7. Regression
-8. Update Spec / Jira
+8. Actualizar OpenSpec y SDD-PROGRESS; roadmap si cambia el backlog
 9. Commit
 
-## Work Items
+## Work Items históricos
 
 ### SL-30 — Agregar opción para limpiar filtros
 

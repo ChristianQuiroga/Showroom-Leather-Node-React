@@ -10,7 +10,9 @@
     "migrate:create": "node-pg-migrate create",
     "migrate:up": "node --env-file=.env ./node_modules/node-pg-migrate/bin/node-pg-migrate up",
     "migrate:down": "node --env-file=.env ./node_modules/node-pg-migrate/bin/node-pg-migrate down",
-    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+    "test": "node src/scripts/test-runner.js",
+    "test:migrate": "node src/scripts/test-db.js migrate",
+    "test:seed": "node src/scripts/test-db.js seed",
     "seed": "node src/seeds/seed.js"
   },
   "jest": {

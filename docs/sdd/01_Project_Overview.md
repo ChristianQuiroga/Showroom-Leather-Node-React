@@ -51,7 +51,7 @@ Los principales gaps abiertos son:
 
 ### Gestión
 - Git/GitHub
-- Jira
+- OpenSpec, SDD-PROGRESS y Git/GitHub
 - SDD
 
 ## 4. Alcance del MVP
@@ -102,4 +102,4 @@ El MVP se considera terminado cuando:
 - la seguridad básica está verificada;
 - backend tests están verdes;
 - smoke test y regression test pasan;
-- README y Jira reflejan el estado final.
+- README y SDD-PROGRESS reflejan el estado final; OpenSpec conserva el contrato y las tareas, y Git/GitHub el versionado.
