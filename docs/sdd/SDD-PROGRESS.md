@@ -1,5 +1,26 @@
 # Showroom Leather — SDD Progress
 
+## Segunda etapa de refactorización arquitectónica — 2026-12-15
+
+**Estado:** extracción de catálogo, favoritos y comparación aplicada; regresión automatizada aprobada y seis pruebas manuales de etapa 2 confirmadas por el propietario el 2026-12-16. No se ejecutaron mutaciones ni se cambió el almacenamiento preexistente.
+
+- `App.jsx`: **478 → 260 líneas**. `useCatalog` concentra carga de catálogo/categorías, filtros, reinicio de página, corrección de página fuera de rango y refresco; `CatalogPage` presenta filtros, resultados, errores y paginación. El hook permanece montado en `App` para conservar filtros y página al navegar al detalle.
+- `useFavorites` conserva la clave existente `showroom-leather:favorites:v1`; `useFavoriteProducts` carga fichas guardadas y `useProductComparison` limita selección a tres. `ProductComparison` queda como presentación. El estado de comparación permanece en la vista de favoritos, como antes.
+- Se reorganizaron `ProductCard` y `ProductDetail` en `features/products` con export público; `FavoritesPage` y comparación quedan en `features/favorites`; la vista de catálogo y `useCatalog` en `features/catalog`. Se reutilizaron los servicios actuales sin mover ni cambiar sus contratos.
+- QA manual: el propietario confirma **seis pruebas satisfactorias de la segunda etapa** (2026-12-16). Esta evidencia corresponde a confirmación del propietario, no a una nueva ejecución automatizada del agente. En la observación anterior con Computer Use se vieron 9 productos, filtros, paginación y 1 favorito preexistente; se detuvo la interacción al detectarse entrada del usuario.
+- Regresión: backend **5 suites / 72 tests**, frontend lint, build, OpenSpec `validate --all --strict` (**7/7**) y `git diff --check` aprobados.
+- La extracción de `useProductDetail` permanece pendiente; se conserva como tarea OpenSpec 2.6. Las tareas de catálogo, favoritos/comparación y QA manual de esta etapa se completan con la evidencia aprobada. Sin dependencias nuevas, cambios de API/base de datos ni alteraciones visuales intencionales.
+## Primera etapa de refactorización arquitectónica — 2026-12-15
+
+**Estado:** extracción incremental aplicada; validación automatizada aprobada; el propietario confirma posteriormente cinco pruebas manuales satisfactorias de esta etapa.
+
+- Baseline previa y regresión posterior: backend **5 suites / 72 tests aprobados**, frontend lint y build aprobados; OpenSpec `validate --all --strict` aprobada (**7/7**) y `git diff --check` limpio.
+- `App.jsx`: **588 → 478 líneas**. Se extrajeron navegación Hash (`frontend/src/app/navigation/useHashNavigation.js`), layout público y administrativo (`frontend/src/app/layouts/`) y sesión/autenticación (`frontend/src/features/admin/auth/hooks/useAdminSession.js`). Sin dependencias, cambios de API, base de datos ni diseño.
+- Catálogo, favoritos, detalle y estado de vistas administrativas siguen en `App.jsx` como parte del refactor incremental; sus extracciones permanecen pendientes en OpenSpec.
+- QA durante la primera ejecución mediante Computer Use: **BLOCKED** por `failed to activate captured window` y host de navegador no disponible. Posteriormente el propietario confirmó **cinco pruebas manuales de la primera etapa satisfactorias**; esa aprobación se registra como evidencia informada por el propietario, no como ejecución propia.
+- No se modificaron ni incluyeron `showroom-documentacion.tar.gz`; no se realizó commit, push ni archive.
+
+
 ## Validación del formulario administrativo — 2026-12-15
 
 **Estado:** validación de producto alineada al backend; el propietario confirma satisfactorias todas las pruebas manuales administrativas pendientes.

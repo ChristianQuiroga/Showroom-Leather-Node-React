@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import ProductCard from "../components/ProductCard.jsx";
+import { ProductCard } from "../features/products/index.js";
 import {
   activateProduct,
   deactivateProduct,

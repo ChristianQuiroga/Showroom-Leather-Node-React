@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
-import { getProductImages } from "../services/productImageService.js";
-import { getProductById } from "../services/productService.js";
-import ImageWithFallback from "./ImageWithFallback.jsx";
-import WhatsAppIcon from "./WhatsAppIcon.jsx";
+import { getProductImages } from "../../../services/productImageService.js";
+import { getProductById } from "../../../services/productService.js";
+import ImageWithFallback from "../../../components/ImageWithFallback.jsx";
+import WhatsAppIcon from "../../../components/WhatsAppIcon.jsx";
 
 const formatPrice = (price) =>
   Number(price).toLocaleString("es-AR", {

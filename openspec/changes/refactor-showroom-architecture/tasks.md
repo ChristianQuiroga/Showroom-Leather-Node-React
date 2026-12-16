@@ -1,0 +1,44 @@
+## Evidencia de QA manual
+
+- Etapa 1: el propietario confirma cinco pruebas manuales satisfactorias (2026-12-15).
+- Etapa 2: el propietario confirma seis pruebas manuales satisfactorias (2026-12-16).
+- Estas aprobaciones se registran como evidencia informada por el propietario, no como ejecuciones propias del agente.
+
+## 1. Línea base y límites
+
+- [x] 1.1 Registrar la línea base antes de mover código: ejecutar la suite backend y confirmar 72 tests aprobados; ejecutar `npm run lint` y `npm run build` en frontend.
+- [x] 1.2 Mapear estados, efectos, handlers e imports de `App.jsx` a los flujos de catálogo, sesión, favoritos/comparación y administración; verificar que cada elemento tenga un destino de feature en `design.md`.
+- [ ] 1.3 Capturar rutas Hash, filtros/página, estados de carga/error, sesión y puntos visuales de referencia; guardar un checklist manual reutilizable para la regresión posterior.
+
+## 2. Reducir responsabilidades de App.jsx
+
+- [x] 2.1 Encapsular lectura y escritura de Hash en `app/navigation` y verificar `#admin`, anclas públicas, back desde detalle y cierre de sesión sin cambiar sus URLs o retornos.
+- [x] 2.2 Extraer layouts público y administrativo y reducir `App.jsx` a composición; verificar navegación entre todas las secciones administrativas y la separación del hero.
+- [x] 2.3 Extraer `useCatalog` para carga, filtros, categorías y paginación; verificar búsqueda, filtros combinados, reset a página 1, página fuera de rango y estados de error/vacío.
+- [x] 2.4 Extraer `useAdminSession` para restauración, expiración, login, logout y errores 401/403; verificar acceso protegido, permisos y cierre por sesión inválida.
+- [x] 2.5 Extraer `useFavorites`, `useFavoriteProducts` y `useProductComparison` para persistencia, carga de favoritos y selección de hasta tres; verificar localStorage y comparación según la aprobación manual del propietario para la etapa 2.
+- [ ] 2.6 Extraer `useProductDetail` para carga de detalle/galería, errores y retorno; verificar fallback de imágenes y conservación de filtros/página del catálogo.
+
+## 3. Organizar módulos por funcionalidad
+
+- [x] 3.1 Mover componentes de catálogo y productos a sus features con exports públicos; verificar imports sin ciclos ni acceso de una feature a internals de otra.
+- [ ] 3.2 Mover gestión administrativa, login, categorías e imágenes a módulos cohesivos, conservando props y contratos; verificar formularios, validaciones, mutaciones y errores administrativos.
+- [ ] 3.3 Ubicar servicios HTTP y validaciones con su dominio y conservar un único `shared/api/apiClient.js`; verificar que servicios de dominio no dupliquen transporte ni manejo base de autenticación/errores.
+- [ ] 3.4 Mantener Context fuera de la primera extracción; reconsiderar `AdminSessionContext` solo si el árbol resultante muestra prop drilling entre varias capas, y verificarlo con una justificación y prueba de rerender/flujo si se incorpora.
+
+## 4. Aislar estilos
+
+- [ ] 4.1 Separar tokens, resets y reglas globales de estilos de componentes; verificar que tipografía, colores y tokens coincidan con la línea base.
+- [ ] 4.2 Convertir estilos locales de forma gradual a CSS Modules nativos de Vite; verificar que no haya colisiones globales y comparar desktop, tablet y móvil en cada lote.
+
+## 5. Revisar límites del backend
+
+- [ ] 5.1 Documentar el grafo real ruta/controlador/servicio/repositorio/configuración y revisar acoplamientos de persistencia, Cloudinary, configuración y handlers inline; verificar que cada hallazgo cite archivos y efecto en pruebas o sustitución.
+- [ ] 5.2 Aplicar solo límites de dependencia mínimos respaldados por hallazgos, conservando las capas y contratos; verificar el servicio afectado con dobles de prueba y la suite backend completa.
+
+## 6. Regresión y cierre documental
+
+- [x] 6.1 Ejecutar la suite backend completa y confirmar 72 tests aprobados; ejecutar lint y build frontend, sin añadir dependencias ni un runner nuevo.
+- [x] 6.2 Completar QA manual de catálogo, filtros, paginación, detalle/galería, favoritos/comparación, WhatsApp, login, formularios, categorías, imágenes, publicación, rutas protegidas y responsive; verificar consola y peticiones fallidas.
+- [x] 6.3 Revisar diffs y contratos y ejecutar `git diff --check` y `openspec validate --all --strict`; verificar que no haya ciclos de dependencias ni cambios de API, base de datos o diseño.
+- [x] 6.4 Registrar resultados y decisiones en `docs/sdd/SDD-PROGRESS.md`; actualizar el roadmap solo si la refactorización cambia prioridades o trabajo pendiente y verificar la documentación actualizada.

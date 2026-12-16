@@ -1,4 +1,4 @@
-import ImageWithFallback from "./ImageWithFallback.jsx";
+import ImageWithFallback from "../../../components/ImageWithFallback.jsx";
 
 const formatPrice = (price) => {
   return Number(price).toLocaleString("es-AR", {
