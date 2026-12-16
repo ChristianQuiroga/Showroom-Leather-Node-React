@@ -1,5 +1,15 @@
 # Showroom Leather — SDD Progress
 
+## Tercera etapa de refactorización arquitectónica — 2026-12-16
+
+**Estado:** extracción de `useProductDetail` implementada y revisada; regresión automatizada aprobada. El propietario confirma siete pruebas manuales de esta etapa. La verificación post-hook de una URL de imagen rota queda pendiente.
+
+- El hook coordina en paralelo una solicitud de detalle y una de galería por `productId`, conserva carga/error separados y selecciona la imagen principal disponible. La limpieza del efecto evita aplicar respuestas tardías tras cambiar de producto. La revisión confirmó una pareja de solicitudes por montaje/cambio de producto, sin refetch adicional; React StrictMode puede repetir efectos en desarrollo, como ya ocurría con la lógica original.
+- `ProductDetail` queda enfocado en presentación y conserva `ImageWithFallback`, el control de favoritos y el enlace de WhatsApp. `App.jsx` no cambió: queda en **260 líneas antes y después** y mantiene el estado de navegación/contexto del catálogo.
+- Regresión del 2026-12-16: backend **5 suites / 72 tests**, frontend lint y build aprobados. OpenSpec `validate --all --strict` (**7/7**) y `git diff --check` aprobados.
+- QA manual: el propietario confirma siete pruebas satisfactorias. Evidencia especificada: placeholder cuando no hay imagen, error de conexión `Failed to fetch` y otras cinco pruebas satisfactorias. No consta una verificación de URL de imagen rota posterior a la extracción. Se intentó comprobarla con Computer Use, pero Chrome reportó entrada del usuario y cambió a Gmail; se detuvo la interacción sin modificar datos. Esa verificación queda pendiente.
+- Revisión de errores: un fallo de ficha se muestra en el detalle; un fallo de galería conserva la ficha y se informa por separado. El servicio existente entrega errores `Error` con mensaje. Mejora futura de UX registrada: sustituir `Failed to fetch` por un mensaje amigable en español y evaluar un botón «Reintentar»; no se implementa en esta etapa.
+- Sin cambios de API, backend, base de datos, servicios existentes, contratos ni dependencias. La extracción se registra en un commit funcional separado antes de iniciar la cuarta etapa.
 ## Segunda etapa de refactorización arquitectónica — 2026-12-15
 
 **Estado:** extracción de catálogo, favoritos y comparación aplicada; regresión automatizada aprobada y seis pruebas manuales de etapa 2 confirmadas por el propietario el 2026-12-16. No se ejecutaron mutaciones ni se cambió el almacenamiento preexistente.
@@ -9,7 +19,7 @@
 - Se reorganizaron `ProductCard` y `ProductDetail` en `features/products` con export público; `FavoritesPage` y comparación quedan en `features/favorites`; la vista de catálogo y `useCatalog` en `features/catalog`. Se reutilizaron los servicios actuales sin mover ni cambiar sus contratos.
 - QA manual: el propietario confirma **seis pruebas satisfactorias de la segunda etapa** (2026-12-16). Esta evidencia corresponde a confirmación del propietario, no a una nueva ejecución automatizada del agente. En la observación anterior con Computer Use se vieron 9 productos, filtros, paginación y 1 favorito preexistente; se detuvo la interacción al detectarse entrada del usuario.
 - Regresión: backend **5 suites / 72 tests**, frontend lint, build, OpenSpec `validate --all --strict` (**7/7**) y `git diff --check` aprobados.
-- La extracción de `useProductDetail` permanece pendiente; se conserva como tarea OpenSpec 2.6. Las tareas de catálogo, favoritos/comparación y QA manual de esta etapa se completan con la evidencia aprobada. Sin dependencias nuevas, cambios de API/base de datos ni alteraciones visuales intencionales.
+- Al cierre de la segunda etapa, `useProductDetail` seguía pendiente; su extracción se implementa y registra en la tercera etapa. Sin dependencias nuevas, cambios de API/base de datos ni alteraciones visuales intencionales.
 ## Primera etapa de refactorización arquitectónica — 2026-12-15
 
 **Estado:** extracción incremental aplicada; validación automatizada aprobada; el propietario confirma posteriormente cinco pruebas manuales satisfactorias de esta etapa.

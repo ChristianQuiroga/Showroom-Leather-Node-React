@@ -1,9 +1,6 @@
-import { useEffect, useState } from "react";
-
-import { getProductImages } from "../../../services/productImageService.js";
-import { getProductById } from "../../../services/productService.js";
 import ImageWithFallback from "../../../components/ImageWithFallback.jsx";
 import WhatsAppIcon from "../../../components/WhatsAppIcon.jsx";
+import { useProductDetail } from "../hooks/useProductDetail.js";
 
 const formatPrice = (price) =>
   Number(price).toLocaleString("es-AR", {
@@ -23,72 +20,18 @@ const formatStatus = (status) => {
 };
 
 function ProductDetail({ productId, onBack, backLabel = "Volver a la colección", isFavorite, onToggleFavorite }) {
-  const [product, setProduct] = useState(null);
-  const [images, setImages] = useState([]);
-  const [selectedImageId, setSelectedImageId] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [galleryError, setGalleryError] = useState("");
-  const [loadedProductId, setLoadedProductId] = useState(null);
+  const {
+    product,
+    images,
+    selectedImageId,
+    selectedImage,
+    loading,
+    error,
+    galleryError,
+    selectImage,
+  } = useProductDetail(productId);
 
-  useEffect(() => {
-    let ignore = false;
-
-    const loadProductDetail = async () => {
-      const [productResult, imagesResult] = await Promise.allSettled([
-        getProductById(productId),
-        getProductImages(productId),
-      ]);
-
-      if (ignore) {
-        return;
-      }
-
-      if (productResult.status === "rejected") {
-        setProduct(null);
-        setImages([]);
-        setSelectedImageId(null);
-        setError(productResult.reason.message);
-        setGalleryError("");
-        setLoadedProductId(productId);
-        setLoading(false);
-        return;
-      }
-
-      setProduct(productResult.value.data);
-      setError("");
-
-      if (imagesResult.status === "fulfilled") {
-        const productImages = imagesResult.value.data;
-        const initialImage =
-          productImages.find((image) => image.is_main) ||
-          productImages[0] ||
-          null;
-
-        setImages(productImages);
-        setSelectedImageId(initialImage?.id ?? null);
-        setGalleryError("");
-      } else {
-        setImages([]);
-        setSelectedImageId(null);
-        setGalleryError(imagesResult.reason.message);
-      }
-
-      setLoadedProductId(productId);
-      setLoading(false);
-    };
-
-    loadProductDetail();
-
-    return () => {
-      ignore = true;
-    };
-  }, [productId]);
-
-  const selectedImage =
-    images.find((image) => image.id === selectedImageId) || null;
-
-  if (loading || loadedProductId !== productId) {
+  if (loading) {
     return <p>Cargando producto...</p>;
   }
 
@@ -136,7 +79,7 @@ function ProductDetail({ productId, onBack, backLabel = "Volver a la colección"
                       className={`product-detail__thumbnail${isSelected ? " product-detail__thumbnail--selected" : ""}`}
                       type="button"
                       key={image.id}
-                      onClick={() => setSelectedImageId(image.id)}
+                      onClick={() => selectImage(image.id)}
                       aria-label={`Mostrar imagen ${index + 1}: ${imageAlt}`}
                       aria-pressed={isSelected}
                     >

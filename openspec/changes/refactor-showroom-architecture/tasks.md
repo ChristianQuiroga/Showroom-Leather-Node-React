@@ -17,7 +17,9 @@
 - [x] 2.3 Extraer `useCatalog` para carga, filtros, categorías y paginación; verificar búsqueda, filtros combinados, reset a página 1, página fuera de rango y estados de error/vacío.
 - [x] 2.4 Extraer `useAdminSession` para restauración, expiración, login, logout y errores 401/403; verificar acceso protegido, permisos y cierre por sesión inválida.
 - [x] 2.5 Extraer `useFavorites`, `useFavoriteProducts` y `useProductComparison` para persistencia, carga de favoritos y selección de hasta tres; verificar localStorage y comparación según la aprobación manual del propietario para la etapa 2.
-- [ ] 2.6 Extraer `useProductDetail` para carga de detalle/galería, errores y retorno; verificar fallback de imágenes y conservación de filtros/página del catálogo.
+- [x] 2.6 Extraer `useProductDetail` para carga de detalle/galería, selección de imagen y errores, reutilizando una solicitud de ficha y otra de galería por producto.
+- [x] 2.7 Registrar la regresión manual post-hook confirmada por el propietario: placeholder de imagen no disponible, error de conexión `Failed to fetch` y cinco pruebas funcionales adicionales satisfactorias; confirmar detalle, galería, favoritos, WhatsApp y retorno al catálogo según el alcance de la evidencia informada.
+- [ ] 2.8 Verificar específicamente, después de extraer el hook, una URL de imagen rota y confirmar que se muestra el fallback.
 
 ## 3. Organizar módulos por funcionalidad
 
