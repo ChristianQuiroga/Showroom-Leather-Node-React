@@ -949,3 +949,10 @@ Sin cambios funcionales, de dependencias, lockfiles, E2E ni sdd-check.ps1. Los c
 - OpenSpec: todos los checkboxes de `tasks.md` están completos. La spec nueva `showroom-architecture` se consolidó en `openspec/specs/`; el cambio aún permanece activo hasta su archive autorizado.
 - Current State tras `git fetch origin`: rama `refactor/showroom-architecture`, inicialmente cinco commits ahead y cero behind de `origin/main`; todavía sin rama/upstream remoto de feature. No se tocaron base de desarrollo ni Cloudinary, ni se añadieron dependencias. `.env.test` y `frontend/.env` siguen ignorados y fuera del diff; `showroom-documentacion.tar.gz` sigue untracked y preservado.
 - Pendiente de esta secuencia autorizada: crear el commit funcional, archivar el change y consolidar ese resultado en un commit documental separado; después publicar la rama con upstream y consultar Actions. CSS Modules, Mobile First, UI/UX y React Icons continúan fuera del alcance de esta refactorización.
+
+## Commit funcional y archive OpenSpec — 2026-12-31
+
+- Commit funcional autorizado: `9179637` (`refactor: finalize showroom architecture restructuring`). Contiene la refactorización, checklist, evidencia de QA y todas las tareas completadas. La spec consolidada se mantiene en su commit documental separado.
+- La spec `showroom-architecture` se sincronizó a `openspec/specs/showroom-architecture/spec.md`, normalizando el encabezado principal a `## Requirements`; la validación estricta posterior pasó con **8/8 specs**.
+- Se archivó el change completo en `openspec/changes/archive/2026-12-31-refactor-showroom-architecture/`. CSS Modules sigue postergado explícitamente; no es una tarea incompleta de este change.
+- No se incluyeron `.env.test`, `frontend/.env` ni `showroom-documentacion.tar.gz`. El tarball permanece local y sin seguimiento.
