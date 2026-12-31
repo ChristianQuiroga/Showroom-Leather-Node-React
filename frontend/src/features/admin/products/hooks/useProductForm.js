@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import { createProduct, updateProduct } from "../../../../services/productService.js";
+import { createProduct, updateProduct } from "../../../products/index.js";
 import {
   createProductFormState,
   getNativeProductFieldError,

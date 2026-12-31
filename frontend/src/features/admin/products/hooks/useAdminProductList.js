@@ -4,7 +4,7 @@ import {
   activateProduct,
   deactivateProduct,
   getAdminProducts,
-} from "../../../../services/productService.js";
+} from "../../../products/index.js";
 
 export function useAdminProductList({
   token,

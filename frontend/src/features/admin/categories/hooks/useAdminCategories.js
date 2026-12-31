@@ -6,7 +6,7 @@ import {
   deactivateCategory,
   getCategories,
   updateCategory,
-} from "../../../../services/categoryService.js";
+} from "../../../../shared/services/categoryService.js";
 
 export function useAdminCategories({ token, onAuthError }) {
   const [categories, setCategories] = useState([]);

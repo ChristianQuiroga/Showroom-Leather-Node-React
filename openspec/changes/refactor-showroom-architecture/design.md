@@ -45,7 +45,7 @@ frontend/src/
       components/ProductDetail.jsx
       components/ProductForm.jsx
       hooks/useProductDetail.js
-      services/productService.js
+      services/{productService.js,productImageService.js}
       validation/productForm.js
       index.js                       # API pública de productos
     favorites/
@@ -56,14 +56,15 @@ frontend/src/
       hooks/useProductComparison.js
       index.js                       # API pública de favoritos
     admin/
-      auth/{components/Login.jsx,hooks/useAdminSession.js}
+      auth/{components/Login.jsx,hooks/useAdminSession.js,services/authService.js}
       products/{components/ProductManager.jsx}
-      categories/{components/CategoryManager.jsx,services/categoryService.js}
-      images/{components/ProductImageManager.jsx,services/productImageService.js}
+      categories/{components/CategoryManager.jsx}
+      images/{components/ProductImageManager.jsx}
     contact/
       services/contactService.js
   shared/
     api/apiClient.js
+    services/categoryService.js
     components/{ImageWithFallback.jsx,WhatsAppIcon.jsx}
     lib/                            # formatters y helpers realmente compartidos
     styles/{tokens.css,global.css}
@@ -78,7 +79,7 @@ Los archivos se moverán en etapas y la estructura final puede omitir un directo
 - `useFavorites` poseerá persistencia local y operaciones para alternar favoritos, conservando la clave y el formato existentes. `useFavoriteProducts` cargará las fichas vigentes con el servicio actual y expondrá carga/errores de la vista. `useProductComparison` controlará la selección de hasta tres IDs y derivará los productos comparados; `ProductComparison` solo los presentará.
 - `ProductCard` permanecerá en la funcionalidad `products` y se exportará desde su entrada pública porque catálogo, favoritos y administración lo consumen. Esas funcionalidades no importarán archivos internos de `products`.
 - `useProductDetail` poseerá carga de detalle y galería y estados de error. El retorno a catálogo conservará filtros y página.
-- Los componentes presentacionales recibirán datos y acciones por props. En estas etapas se reutilizan los servicios HTTP existentes y sus rutas; moverlos al dominio y al cliente compartido queda para una etapa posterior, sin alterar sus contratos.
+- Los componentes presentacionales recibirán datos y acciones por props. Los servicios de producto e imágenes viven en `features/products/services`; autenticación y contacto quedan junto a sus features. `categoryService` permanece en `shared/services` porque lo consumen catálogo público y administración. Todos usan el único cliente `shared/api/apiClient.js`. Las features externas usan el índice público de productos; no importan internals del feature. Endpoints, payloads y tratamiento base de transporte se conservan.
 
 Se usará un hook antes que Context para compartir estado. Hoy el token y sus callbacks pasan del root directamente a cada pantalla administrativa; esa profundidad no justifica Context. Si al extraer `AdminLayout` o subárboles se comprueba prop drilling a través de varias capas, se reconsiderará un `AdminSessionContext` acotado y probado, sin llevar filtros o datos de catálogo a contexto global.
 
@@ -95,6 +96,12 @@ Los tokens, resets, tipografía y reglas realmente globales permanecen en `index
 Se mantiene `routes -> controllers -> services -> repositories`; configuración, PostgreSQL y Cloudinary permanecen como infraestructura. Rutas/controller adaptan HTTP, los servicios contienen reglas y coordinación, y repositorios contienen SQL.
 
 La revisión ya encuentra acoplamientos de servicios a módulos concretos de persistencia/proveedor y configuración. En implementación, primero se mapearán importaciones y pruebas por caso de uso. Si un acoplamiento bloquea pruebas aisladas o sustitución segura, se probará una factory/composición JavaScript pequeña en el servicio afectado, con adapters actuales por defecto y sustitutos en tests. No se introducirá un contenedor global ni se moverán capas. Si el ajuste requiere cambiar endpoints, payloads, reglas o esquema, se detendrá y se pedirá una actualización del alcance.
+
+### Resultado de la auditoría backend — 2026-12-31
+
+La auditoría confirmó que la arquitectura por capas es adecuada para el tamaño actual del backend y debe conservarse. El flujo observado mantiene `routes → controllers → services → repositories`; los servicios coordinan reglas, los repositorios encapsulan SQL, y la configuración, middlewares e integración Cloudinary tienen módulos propios. Las transacciones de `productImage.repository.js` y el índice parcial de una imagen principal por producto protegen la consistencia dentro de PostgreSQL. No se justificó introducir factories, contenedor IoC ni una reestructuración estructural.
+
+Se registraron defectos y riesgos acotados para trabajo futuro: conversión permisiva de strings a booleanos en `product.service.js`; comprobación de nombres de categoría no atómica y unicidad de base sensible a mayúsculas; falta de validación de `JWT_SECRET` durante el arranque; y consistencia PostgreSQL/Cloudinary basada en compensación y logs sin reconciliación duradera. Como deuda operativa se anotaron el rate limiter en memoria y la posible acumulación de claves vencidas, además del índice único de email redundante en la migración de usuarios. Estos puntos no requieren cambiar la arquitectura por capas y no se implementan en este change.
 
 ### Verificación sin cambiar contratos
 

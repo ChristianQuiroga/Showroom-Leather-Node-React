@@ -194,3 +194,20 @@ Referencia operativa sugerida: **~55 horas**.
 - Incorporar pruebas de regresión visual y criterios de aceptación por viewport.
 
 Este registro fija la prioridad futura. No autoriza implementación dentro del change `refactor-showroom-architecture`.
+
+## Backend — controles antes del release y deuda operativa
+
+**Decisión del propietario (2026-12-31):** conservar la arquitectura por capas vigente; no se requiere una refactorización estructural adicional. Registrar los ajustes puntuales siguientes como trabajo futuro y no implementarlos dentro de `refactor-showroom-architecture`.
+
+### Antes del release
+
+- Validar estrictamente los campos booleanos de productos.
+- Validar `JWT_SECRET` al iniciar la aplicación.
+- Garantizar unicidad de categorías ignorando mayúsculas y minúsculas, previa revisión de los datos existentes.
+
+### Deuda técnica y preparación operativa
+
+- Diseñar reconciliación de recursos huérfanos en Cloudinary.
+- Evaluar el rate limiter según la cantidad de instancias desplegadas.
+- Revisar la posible acumulación de claves expiradas en el `Map` del rate limiter.
+- Revisar el índice redundante de email en la migración de usuarios.

@@ -1,4 +1,4 @@
-import { apiRequest } from "./apiClient.js";
+import { apiRequest } from "../../../shared/api/apiClient.js";
 
 export const getProductImages = async (productId) => {
   return apiRequest(`/products/${productId}/images`, {

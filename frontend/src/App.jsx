@@ -21,7 +21,7 @@ import {
 
 import Login from "./pages/Login.jsx";
 
-import { getContact } from "./services/contactService.js";
+import { getContact } from "./features/contact/services/contactService.js";
 
 import "./App.css";
 

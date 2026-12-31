@@ -1,4 +1,4 @@
-import { apiRequest } from "./apiClient.js";
+import { apiRequest } from "../../../shared/api/apiClient.js";
 
 const buildProductQuery = ({
   search = "",

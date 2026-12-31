@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { getCategories } from "../../../services/categoryService.js";
-import { getProducts } from "../../../services/productService.js";
+import { getCategories } from "../../../shared/services/categoryService.js";
+import { getProducts } from "../../products/index.js";
 
 export function useCatalog() {
   const isMountedRef = useRef(false);

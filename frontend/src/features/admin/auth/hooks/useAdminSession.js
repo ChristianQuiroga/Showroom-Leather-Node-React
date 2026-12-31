@@ -4,7 +4,7 @@ import {
   getCurrentUser,
   getTokenExpiration,
   login,
-} from "../../../../services/authService.js";
+} from "../services/authService.js";
 
 const hasStoredToken = () => Boolean(localStorage.getItem("token"));
 

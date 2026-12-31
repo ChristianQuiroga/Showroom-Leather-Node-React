@@ -5,7 +5,7 @@ import {
   getAdminProductImages,
   setMainProductImage,
   uploadProductImage,
-} from "../../../../services/productImageService.js";
+} from "../../../products/index.js";
 
 export function useAdminProductImages({
   productId,

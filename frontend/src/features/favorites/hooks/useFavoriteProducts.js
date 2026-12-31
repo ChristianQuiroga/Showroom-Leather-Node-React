@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { getProductById } from "../../../services/productService.js";
+import { getProductById } from "../../products/index.js";
 
 export function useFavoriteProducts(favoriteIds) {
   const [products, setProducts] = useState([]);

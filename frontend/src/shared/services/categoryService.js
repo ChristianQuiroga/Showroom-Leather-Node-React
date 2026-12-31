@@ -1,4 +1,4 @@
-import { apiRequest } from "./apiClient.js";
+import { apiRequest } from "../api/apiClient.js";
 
 export const getCategories = async () => {
   return apiRequest("/categories", {

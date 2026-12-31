@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { getProductImages } from "../../../services/productImageService.js";
-import { getProductById } from "../../../services/productService.js";
+import { getProductImages } from "../services/productImageService.js";
+import { getProductById } from "../services/productService.js";
 
 const createInitialDetailState = () => ({
   productId: null,
