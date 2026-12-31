@@ -1,3 +1,41 @@
+## Cierre de estilos frontend y CSS Modules postergados — 2026-12-31
+
+**Estado:** rollback de estilos CSS Modules validado visualmente; el propietario confirma **nueve comprobaciones satisfactorias** posteriores al rollback. CSS Modules queda postergado a un change OpenSpec independiente de Mobile First/UI/UX.
+
+- Se conservaron en `App.css` los selectores y breakpoints de catálogo, ProductCard, ProductDetail y administración de `c536f9e`. `index.css` concentra tokens, reset, tipografía y estilos globales equivalentes. El diff funcional de JSX respecto a `c536f9e` no contiene cambios causados por CSS Modules; hooks, fallback de imagen y galería aprobados se mantienen.
+- QA: evidencia informada por el propietario, no ejecución propia de nueve pruebas. Computer Use permitió inspección visual desktop después del rollback; no se documentan valores de `getComputedStyle()`. La URL de imagen rota posterior a `useProductDetail` carece de evidencia específica y sigue pendiente en OpenSpec 2.8.
+- Se actualizaron `design.md`, la spec y `tasks.md` para dejar claro que el cambio activo preserva estilos específicos en `App.css`; la extracción a CSS Modules no es criterio de cierre de esta iteración. No se alteraron contratos, funcionalidad, backend, base de datos ni dependencias.
+- La decisión del propietario sobre Mobile First, React Icons, accesibilidad, UI/UX y regresión visual permanece registrada en el roadmap para el change futuro independiente.
+- Regresión automatizada del 2026-12-31: backend **5 suites / 72 tests**, frontend ESLint y build, OpenSpec strict (**7/7**) y `git diff --check` aprobados.
+## Segunda regresión visual y restauración selectiva — 2026-12-31
+
+**Estado:** segunda ejecución de QA visual reportada por el propietario como insatisfactoria. Se volvió a detener la migración CSS Modules y se restauraron las clases y reglas previas de `ProductCard` y `ProductDetail` desde `c536f9e`, manteniendo hooks, fallback y comportamiento funcional. Quedan pendientes las nueve verificaciones visuales completas y su aprobación.
+
+- Current State verificado: rama `refactor/showroom-architecture`, directorio `C:\Proyectos\Showroom-Leather-Node-React`, HEAD `c536f9e`. El archivo untracked `showroom-documentacion.tar.gz` y los demás cambios locales se preservaron.
+- Vite PID 500 respondía en `localhost:5173`; la ruta del ejecutable apuntaba a `frontend/node_modules/vite` y los módulos fuente en `/src/features/products/components/` devolvían HTTP 200 con el contenido actual. Se detuvo y reinició desde `frontend` (`npm run dev -- --host localhost`) y se hizo recarga forzada con `Ctrl+Shift+R`. No era una respuesta de otra raíz ni un recurso viejo en caché.
+- El CSS generado incluía clases de ambos CSS Modules y JSX consumía claves válidas. No obstante, la conversión no preservó todos los contratos de selectores. Además de la especificidad de descendientes de ProductCard, se había eliminado `.back-link` del CSS global mientras ProductDetail y FavoritesPage seguían referenciando esa clase global. Ese botón quedaba con apariencia del navegador. Esta causa adicional no estaba resuelta por el ajuste previo de especificidad.
+- RCA ampliado: `.card button` desplazaba propiedades de botones locales menos específicos; el wrapper de imagen perdía display/width/margin/padding, afectando el área efectiva de imagen y fallback. El selector `.back-link` ausente explica botones de retorno sin estilo. La evidencia visual en desktop tras recarga mostró, además, el hero antes del catálogo al cargar directamente `#coleccion`; al activar el enlace, el catálogo se posicionó correctamente. Se registra como observación de navegación/hidratación existente que requiere contraste con una línea base, no como fallo atribuible al CSS.
+- Como no se pudo obtener `getComputedStyle()` de DevTools mediante Computer Use, no se declara una lectura computada. Se eligió el fallback seguro indicado: restaurar en `App.css` las reglas de tarjeta/detalle y breakpoints del commit estable, volver a las clases globales originales en ambos JSX y quitar los dos CSS Modules de esta migración. Los estilos globales base permanecen en `index.css`; hooks, `ImageWithFallback`, galería y estado no se revirtieron.
+- Verificación visual propia después de reinicio y recarga forzada: en desktop, catálogo con tres columnas, tarjetas alineadas, dimensiones de imagen/placeholders, y detalle con retorno, galería y WhatsApp se muestran con los selectores restaurados. No se completaron comparaciones tablet/móvil ni la lista completa de nueve verificaciones; el QA no se declara aprobado.
+- Validaciones automatizadas posteriores a la restauración: backend **5 suites / 72 tests**, ESLint, build, OpenSpec strict (**7/7**) y `git diff --check` aprobados. Sin dependencias, cambios backend/API/base de datos, commit, push, merge ni archive.
+## RCA de regresión visual CSS Modules — 2026-12-31
+
+**Estado:** QA visual informado por el propietario: **2 de 9 verificaciones aprobadas**. La migración no se considera visualmente aceptada; se detuvo toda migración adicional de estilos.
+
+- La salida de Vite confirma que `ProductCard.module.css` y `ProductDetail.module.css` se importan y generan clases locales, y que JSX consume las claves correspondientes. No se encontró una clase inexistente ni un import CSS ausente. Los valores de imágenes/placeholders y breakpoints (680/420 px; detalle 440/340 px) coinciden con `App.css` del commit de referencia `c536f9e`.
+- Causa raíz en `ProductCard`: al traducir selectores descendientes a CSS Modules, `.product-card .product-card__image-button`, `.product-card .favorite-toggle` y `.product-card .product-card__view` se redujeron a selectores locales de una clase. El selector local `.card button` (una clase y un elemento) quedó más específico y desplazó reglas de reset/dimensiones, padding, margen y bordes de los botones de imagen, favorito y detalle. El botón de imagen altera el ancho disponible y la presentación de la imagen y su placeholder. La evidencia y la corrección están en `ProductCard.module.css`.
+- Se elevó la especificidad local con `.card .imageButton`, `.card .favoriteToggle`, `.card .favoriteToggleActive` y `.card .view`, equivalente a las relaciones anteriores. `ProductDetail.module.css` tiene correspondencia entre sus claves y el JSX, conserva dimensiones y estados, y no contiene el selector genérico descendiente que causó la colisión; no requirió cambios funcionales.
+- Pendiente repetir las nueve verificaciones visuales en desktop, tablet y móvil. No se declara corregido el resultado visual hasta recibir esa evidencia. No se instalaron dependencias ni se modificaron backend, API o base de datos.
+- Decisión del propietario (2026-12-31): adoptar Mobile First, evaluar React Icons, mejorar accesibilidad y UI/UX y agregar pruebas de regresión visual en un **change OpenSpec independiente**. La decisión quedó en el roadmap; no se implementa en este change.
+## Organización incremental de estilos — 2026-12-30
+
+**Estado:** primera tanda de estilos globales y de componentes aislada; validación automatizada aprobada. La revisión visual manual de desktop, tablet y móvil queda pendiente.
+
+- `frontend/src/index.css` ahora concentra los tokens de diseño, reset, tipografía base, reglas globales de controles, foco y `.eyebrow`; se conservaron sus valores existentes y se trasladó el fondo/color global del body desde `App.css`.
+- Los estilos específicos de `ProductCard` y `ProductDetail` viven junto a los componentes en `ProductCard.module.css` y `ProductDetail.module.css`. Se conservaron declaraciones de dimensiones, colores, hover/selección y breakpoints de 680/420 px. `.product-card` mantiene su clase global para la regla contextual compartida de favoritos; `.back-link`, `.whatsapp-button` y `.eyebrow` siguen globales porque se reutilizan fuera del detalle.
+- `App.css` pasó de **191 a 124 líneas**; `index.css`, de **13 a 23 líneas**. La migración de estilos específicos restantes y la comparación visual por tamaño siguen pendientes en OpenSpec 4.2. No se cambiaron datos, API, backend ni dependencias.
+- Regresión del 2026-12-30: backend **5 suites / 72 tests**, frontend lint, build, OpenSpec estricto (**7/7**) y `git diff --check` aprobados. No se ejecutó QA visual con Computer Use en esta tanda.
+- La etapa de categorías e imágenes se registró en el commit funcional local `c536f9e`; el propietario confirmó el QA de categorías, imágenes y refresco automático. La URL de imagen rota post-hook sigue sin evidencia específica y permanece pendiente en OpenSpec 2.8.
 # Showroom Leather — SDD Progress
 
 ## Cuarta etapa de refactorización arquitectónica — 2026-12-16
@@ -19,7 +57,7 @@
 - Ambas features exponen sus entradas en `features/admin/{categories,images}/index.js` y se integran desde el export público de `features/admin`. `App.jsx` conserva la coordinación de navegación, token y refresco del catálogo/categorías; quedó en **253 líneas antes y 253 después**. No se cambiaron CSS, servicios, API, backend, base de datos ni dependencias.
 - Regresión del 2026-12-30: backend **5 suites / 72 tests**, frontend lint y build aprobados; OpenSpec estricto (**7/7**) y `git diff --check` aprobados.
 - QA manual: el propietario confirma como satisfactorias las pruebas de categorías, imágenes y refresco automático (2026-12-30). Es evidencia informada por el propietario, no una nueva ejecución del agente. La verificación post-hook de una URL de imagen rota permanece pendiente en OpenSpec 2.8: no hay evidencia específica para ese caso y la aprobación de esta etapa no la incluye.
-- La etapa de productos quedó en el commit local `07a0d7d`; esta etapa de categorías/imágenes queda sin commit, según la instrucción.
+- Las etapas de productos y categorías/imágenes quedaron registradas en los commits funcionales locales `07a0d7d` y `c536f9e`, respectivamente.
 
 ## Tercera etapa de refactorización arquitectónica — 2026-12-16
 

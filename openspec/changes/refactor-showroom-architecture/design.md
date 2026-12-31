@@ -88,7 +88,7 @@ Se conservará el mecanismo Hash actual, incluyendo `#admin`, `#coleccion`, `#co
 
 React Router queda postergado. Hoy las anclas públicas y el acceso `#admin` son contratos existentes; no hay una necesidad demostrada de rutas anidadas o deep links de pantalla que justifique agregar una dependencia y cambiar semántica de historial.
 
-Vite ya admite CSS Modules sin dependencia adicional. Se usarán para estilos nuevos o extraídos de componentes y funcionalidades, gradualmente. `tokens.css` y `global.css` conservarán variables, tipografía, resets y estilos realmente globales. No se modificarán valores visuales como parte de la conversión; cada etapa compara capturas/viewport y QA responsive con la versión previa.
+Los tokens, resets, tipografía y reglas realmente globales permanecen en `index.css`. Las reglas específicas de componentes se conservan en `App.css` durante este change: dos rondas de QA visual detectaron regresiones al migrarlas a CSS Modules, se revirtieron las referencias y estilos, y el propietario confirmó después nueve comprobaciones visuales satisfactorias. Por decisión del propietario, CSS Modules se posterga a un change OpenSpec independiente de Mobile First/UI/UX con regresión visual. No se cambia la cascada aprobada para cerrar este change.
 
 ### Backend por capas e inversión de dependencias
 

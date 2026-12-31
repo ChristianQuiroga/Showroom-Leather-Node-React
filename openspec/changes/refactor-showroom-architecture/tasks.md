@@ -34,8 +34,11 @@
 
 ## 4. Aislar estilos
 
-- [ ] 4.1 Separar tokens, resets y reglas globales de estilos de componentes; verificar que tipografía, colores y tokens coincidan con la línea base.
-- [ ] 4.2 Convertir estilos locales de forma gradual a CSS Modules nativos de Vite; verificar que no haya colisiones globales y comparar desktop, tablet y móvil en cada lote.
+- [x] 4.1 Separar tokens, resets y reglas globales de estilos de componentes; mantener los valores de tipografía, colores y tokens de la línea base en `frontend/src/index.css`.
+- [x] 4.2 Registrar la postergación de CSS Modules a un change OpenSpec independiente de Mobile First/UI/UX; esta iteración conserva `App.css` para reglas específicas y `index.css` para tokens y estilos globales.
+- [x] 4.3 Revertir selectivamente la migración CSS Modules y conservar los selectores/clases de `c536f9e`, sin revertir hooks ni fallbacks funcionales.
+- [x] 4.4 Registrar las dos regresiones visuales, revisar imports/clases/cascada y documentar la causa del selector `.back-link` eliminado; restaurar CSS y referencias estables.
+- [x] 4.5 Registrar que el propietario confirma nueve comprobaciones visuales satisfactorias después del rollback (2026-12-31). Esta evidencia no reemplaza la verificación post-hook específica de URL de imagen rota, que sigue pendiente en 2.8.
 
 ## 5. Revisar límites del backend
 

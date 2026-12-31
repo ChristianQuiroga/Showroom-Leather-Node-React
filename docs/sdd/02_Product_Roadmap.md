@@ -183,3 +183,14 @@ MVP v1 listo para cierre.
 | **Total** | **43–66 h** |
 
 Referencia operativa sugerida: **~55 horas**.
+
+## Evolución visual, accesibilidad y regresión visual — change OpenSpec futuro
+
+**Decisión del propietario (2026-12-31):** abordar estas mejoras mediante un change OpenSpec independiente después de cerrar la restauración CSS aprobada de `refactor-showroom-architecture`.
+
+- Adoptar Mobile First para nuevas iteraciones y revisar responsive existente.
+- Evaluar React Icons; no agregar la dependencia hasta que el change futuro lo apruebe e implemente.
+- Mejorar accesibilidad y consistencia de UI/UX sin alterar funcionalidades aprobadas.
+- Incorporar pruebas de regresión visual y criterios de aceptación por viewport.
+
+Este registro fija la prioridad futura. No autoriza implementación dentro del change `refactor-showroom-architecture`.

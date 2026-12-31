@@ -30,15 +30,15 @@ Los módulos de funcionalidad SHALL depender de componentes, utilidades y transp
 
 ### Requirement: Estilos y navegación compatibles con la interfaz aprobada
 
-Los estilos globales SHALL limitarse a resets, tipografía, tokens y reglas compartidas. Los estilos propios SHALL quedar junto a su componente o funcionalidad y estar aislados de otros módulos. La aplicación MUST conservar las URLs Hash y anclas vigentes, el historial observable y el diseño artesanal aprobado; SHALL mantener JavaScript y MUST NOT requerir dependencias nuevas para la organización de estilos.
+Los estilos globales SHALL limitarse a resets, tipografía, tokens y reglas compartidas. Durante este change, los estilos de componentes existentes MAY permanecer en `App.css` para preservar el diseño aprobado. La migración a CSS Modules está postergada a un change OpenSpec independiente de Mobile First y UI/UX. La aplicación MUST conservar las URLs Hash y anclas vigentes, el historial observable y el diseño artesanal aprobado; SHALL mantener JavaScript y MUST NOT requerir dependencias nuevas para la organización de estilos.
 
 #### Scenario: Navegar por anclas y administración
 - **WHEN** una persona abre `#admin`, navega a `#coleccion` o `#contacto`, vuelve desde el detalle o cierra sesión
 - **THEN** se conservan los destinos, el acceso y los retornos que ofrece la navegación vigente
 
-#### Scenario: Aislar estilos por módulo
-- **WHEN** un componente o funcionalidad actualiza sus estilos locales
-- **THEN** sus reglas no alteran componentes de otras funcionalidades y se mantienen tokens, tipografía, espaciado y responsive aprobados
+#### Scenario: Mantener los estilos existentes durante el change
+- **WHEN** un componente o funcionalidad conserva reglas en App.css tras el rollback de CSS Modules
+- **THEN** se mantienen tokens, selectores y responsive aprobados; la extracción modular queda fuera del alcance activo
 
 ### Requirement: Capas de backend preservadas y evaluadas
 
