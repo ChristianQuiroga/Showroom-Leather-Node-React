@@ -1,4 +1,106 @@
+## Preparación de cierre y auditoría backend — 2026-12-31
+
+**Estado:** se registró el resultado de la auditoría y se verificó el fallback ante URL rota. La arquitectura backend por capas se conserva; el change aún tiene tareas pendientes y no se archiva.
+
+- Arquitectura revisada: `routes → controllers → services → repositories`, con configuración, middlewares e integración Cloudinary separadas. Es proporcional al tamaño actual; la auditoría no justificó una reestructuración ni nuevos seams de inversión de dependencias. No se modificaron backend, API, base de datos ni dependencias.
+- Defectos/riesgos previos al release agregados al roadmap: validar booleanos de producto, validar `JWT_SECRET` al arranque y garantizar unicidad de categorías sin distinguir mayúsculas, considerando datos existentes. Deuda operativa: reconciliación Cloudinary, alcance multi-instancia y claves vencidas del rate limiter, e índice redundante de email.
+- Fallback de URL rota: Computer Use verificó el detalle de `Christian`; se forzó un fallo temporal de `src` en el DOM mediante DevTools, se vio «Sin imagen» en la imagen principal y luego se recargó la aplicación. No se alteraron registros ni recursos persistentes. Los `HEAD` de las imágenes guardadas consultadas respondieron 200; la prueba fue una simulación temporal de fallo.
+- Navegación inicial `/#coleccion`: la incidencia anterior de mostrar primero el hero no se reprodujo al cargar directamente ese hash; la vista quedó en el catálogo. El retorno a colección mantiene el `replaceState` y `scrollIntoView` que ya existían en la versión estable. No se atribuye una regresión sin evidencia reproducible.
+- Regresión final del 2026-12-31: backend **5 suites / 72 tests**, frontend ESLint y build, `openspec validate --all --strict` (**7/7**) y `git diff --check` aprobados.
+- OpenSpec: 2.8, 3.2, 3.4, 5.1 y 5.2 quedan respaldadas con evidencia. Permanecen pendientes 1.3 (checklist de regresión reutilizable específico) y 3.3 (servicios HTTP aún bajo `frontend/src/services/`). CSS Modules queda explícitamente postergado a un change independiente de Mobile First/UI/UX.
+- Current State: rama `refactor/showroom-architecture`, HEAD `0969eef`; `origin/main` actualizado mediante fetch, 5 commits ahead / 0 behind; sin upstream configurado. Se preservó `showroom-documentacion.tar.gz` sin seguimiento. No se realizó commit, push, merge ni archive en esta sesión.
+
+## Cierre de estilos frontend y CSS Modules postergados — 2026-12-31
+
+**Estado:** rollback de estilos CSS Modules validado visualmente; el propietario confirma **nueve comprobaciones satisfactorias** posteriores al rollback. CSS Modules queda postergado a un change OpenSpec independiente de Mobile First/UI/UX.
+
+- Se conservaron en `App.css` los selectores y breakpoints de catálogo, ProductCard, ProductDetail y administración de `c536f9e`. `index.css` concentra tokens, reset, tipografía y estilos globales equivalentes. El diff funcional de JSX respecto a `c536f9e` no contiene cambios causados por CSS Modules; hooks, fallback de imagen y galería aprobados se mantienen.
+- QA: evidencia informada por el propietario, no ejecución propia de nueve pruebas. Computer Use permitió inspección visual desktop después del rollback; no se documentan valores de `getComputedStyle()`. La URL de imagen rota posterior a `useProductDetail` carece de evidencia específica y sigue pendiente en OpenSpec 2.8.
+- Se actualizaron `design.md`, la spec y `tasks.md` para dejar claro que el cambio activo preserva estilos específicos en `App.css`; la extracción a CSS Modules no es criterio de cierre de esta iteración. No se alteraron contratos, funcionalidad, backend, base de datos ni dependencias.
+- La decisión del propietario sobre Mobile First, React Icons, accesibilidad, UI/UX y regresión visual permanece registrada en el roadmap para el change futuro independiente.
+- Regresión automatizada del 2026-12-31: backend **5 suites / 72 tests**, frontend ESLint y build, OpenSpec strict (**7/7**) y `git diff --check` aprobados.
+## Segunda regresión visual y restauración selectiva — 2026-12-31
+
+**Estado:** segunda ejecución de QA visual reportada por el propietario como insatisfactoria. Se volvió a detener la migración CSS Modules y se restauraron las clases y reglas previas de `ProductCard` y `ProductDetail` desde `c536f9e`, manteniendo hooks, fallback y comportamiento funcional. Quedan pendientes las nueve verificaciones visuales completas y su aprobación.
+
+- Current State verificado: rama `refactor/showroom-architecture`, directorio `C:\Proyectos\Showroom-Leather-Node-React`, HEAD `c536f9e`. El archivo untracked `showroom-documentacion.tar.gz` y los demás cambios locales se preservaron.
+- Vite PID 500 respondía en `localhost:5173`; la ruta del ejecutable apuntaba a `frontend/node_modules/vite` y los módulos fuente en `/src/features/products/components/` devolvían HTTP 200 con el contenido actual. Se detuvo y reinició desde `frontend` (`npm run dev -- --host localhost`) y se hizo recarga forzada con `Ctrl+Shift+R`. No era una respuesta de otra raíz ni un recurso viejo en caché.
+- El CSS generado incluía clases de ambos CSS Modules y JSX consumía claves válidas. No obstante, la conversión no preservó todos los contratos de selectores. Además de la especificidad de descendientes de ProductCard, se había eliminado `.back-link` del CSS global mientras ProductDetail y FavoritesPage seguían referenciando esa clase global. Ese botón quedaba con apariencia del navegador. Esta causa adicional no estaba resuelta por el ajuste previo de especificidad.
+- RCA ampliado: `.card button` desplazaba propiedades de botones locales menos específicos; el wrapper de imagen perdía display/width/margin/padding, afectando el área efectiva de imagen y fallback. El selector `.back-link` ausente explica botones de retorno sin estilo. La evidencia visual en desktop tras recarga mostró, además, el hero antes del catálogo al cargar directamente `#coleccion`; al activar el enlace, el catálogo se posicionó correctamente. Se registra como observación de navegación/hidratación existente que requiere contraste con una línea base, no como fallo atribuible al CSS.
+- Como no se pudo obtener `getComputedStyle()` de DevTools mediante Computer Use, no se declara una lectura computada. Se eligió el fallback seguro indicado: restaurar en `App.css` las reglas de tarjeta/detalle y breakpoints del commit estable, volver a las clases globales originales en ambos JSX y quitar los dos CSS Modules de esta migración. Los estilos globales base permanecen en `index.css`; hooks, `ImageWithFallback`, galería y estado no se revirtieron.
+- Verificación visual propia después de reinicio y recarga forzada: en desktop, catálogo con tres columnas, tarjetas alineadas, dimensiones de imagen/placeholders, y detalle con retorno, galería y WhatsApp se muestran con los selectores restaurados. No se completaron comparaciones tablet/móvil ni la lista completa de nueve verificaciones; el QA no se declara aprobado.
+- Validaciones automatizadas posteriores a la restauración: backend **5 suites / 72 tests**, ESLint, build, OpenSpec strict (**7/7**) y `git diff --check` aprobados. Sin dependencias, cambios backend/API/base de datos, commit, push, merge ni archive.
+## RCA de regresión visual CSS Modules — 2026-12-31
+
+**Estado:** QA visual informado por el propietario: **2 de 9 verificaciones aprobadas**. La migración no se considera visualmente aceptada; se detuvo toda migración adicional de estilos.
+
+- La salida de Vite confirma que `ProductCard.module.css` y `ProductDetail.module.css` se importan y generan clases locales, y que JSX consume las claves correspondientes. No se encontró una clase inexistente ni un import CSS ausente. Los valores de imágenes/placeholders y breakpoints (680/420 px; detalle 440/340 px) coinciden con `App.css` del commit de referencia `c536f9e`.
+- Causa raíz en `ProductCard`: al traducir selectores descendientes a CSS Modules, `.product-card .product-card__image-button`, `.product-card .favorite-toggle` y `.product-card .product-card__view` se redujeron a selectores locales de una clase. El selector local `.card button` (una clase y un elemento) quedó más específico y desplazó reglas de reset/dimensiones, padding, margen y bordes de los botones de imagen, favorito y detalle. El botón de imagen altera el ancho disponible y la presentación de la imagen y su placeholder. La evidencia y la corrección están en `ProductCard.module.css`.
+- Se elevó la especificidad local con `.card .imageButton`, `.card .favoriteToggle`, `.card .favoriteToggleActive` y `.card .view`, equivalente a las relaciones anteriores. `ProductDetail.module.css` tiene correspondencia entre sus claves y el JSX, conserva dimensiones y estados, y no contiene el selector genérico descendiente que causó la colisión; no requirió cambios funcionales.
+- Pendiente repetir las nueve verificaciones visuales en desktop, tablet y móvil. No se declara corregido el resultado visual hasta recibir esa evidencia. No se instalaron dependencias ni se modificaron backend, API o base de datos.
+- Decisión del propietario (2026-12-31): adoptar Mobile First, evaluar React Icons, mejorar accesibilidad y UI/UX y agregar pruebas de regresión visual en un **change OpenSpec independiente**. La decisión quedó en el roadmap; no se implementa en este change.
+## Organización incremental de estilos — 2026-12-30
+
+**Estado:** primera tanda de estilos globales y de componentes aislada; validación automatizada aprobada. La revisión visual manual de desktop, tablet y móvil queda pendiente.
+
+- `frontend/src/index.css` ahora concentra los tokens de diseño, reset, tipografía base, reglas globales de controles, foco y `.eyebrow`; se conservaron sus valores existentes y se trasladó el fondo/color global del body desde `App.css`.
+- Los estilos específicos de `ProductCard` y `ProductDetail` viven junto a los componentes en `ProductCard.module.css` y `ProductDetail.module.css`. Se conservaron declaraciones de dimensiones, colores, hover/selección y breakpoints de 680/420 px. `.product-card` mantiene su clase global para la regla contextual compartida de favoritos; `.back-link`, `.whatsapp-button` y `.eyebrow` siguen globales porque se reutilizan fuera del detalle.
+- `App.css` pasó de **191 a 124 líneas**; `index.css`, de **13 a 23 líneas**. La migración de estilos específicos restantes y la comparación visual por tamaño siguen pendientes en OpenSpec 4.2. No se cambiaron datos, API, backend ni dependencias.
+- Regresión del 2026-12-30: backend **5 suites / 72 tests**, frontend lint, build, OpenSpec estricto (**7/7**) y `git diff --check` aprobados. No se ejecutó QA visual con Computer Use en esta tanda.
+- La etapa de categorías e imágenes se registró en el commit funcional local `c536f9e`; el propietario confirmó el QA de categorías, imágenes y refresco automático. La URL de imagen rota post-hook sigue sin evidencia específica y permanece pendiente en OpenSpec 2.8.
 # Showroom Leather — SDD Progress
+
+## Cuarta etapa de refactorización arquitectónica — 2026-12-16
+
+**Estado:** gestión administrativa de productos reorganizada y separada por responsabilidades; validación automatizada aprobada. El propietario confirma nueve pruebas manuales satisfactorias el 2026-12-30.
+
+- `ProductForm` y `ProductManager` se ubican en `frontend/src/features/admin/products/components/`. El formulario delega estado y operaciones a `hooks/useProductForm.js`, y reglas puras/mensajes de validación a `validation/productForm.js`. El gestor delega carga, activación/desactivación y mensajes a `hooks/useAdminProductList.js` y conserva sus controles de presentación.
+- `useAdminProductManagement.js` concentra el estado del formulario de producto, producto editado y filtros/página del gestor que antes residía en `App.jsx`. `App` mantiene composición, layouts y coordinación con sesión/catálogo/categorías/imágenes. El componente pasó de **260 a 253 líneas**; `ProductForm` pasó de 404 a 244 líneas y `ProductManager` de 264 a 188 líneas. Sin cambios de CSS ni de diseño.
+- Se preservan los servicios HTTP existentes y sus métodos/payloads, validaciones actuales, detección de cambios, refresco de catálogo después de guardar, manejo de 401/403 y bloqueo de envío repetido; se agregó un guard síncrono con `useRef` además del estado `loading` del formulario.
+- Regresión ejecutada el 2026-12-16: backend **5 suites / 72 tests**, frontend lint y build aprobados; `openspec validate --all --strict` (**7/7**) y `git diff --check` aprobados. No se agregaron dependencias y no se modificaron backend, API o base de datos.
+- QA manual: el propietario confirma **nueve pruebas satisfactorias** de administración de productos (2026-12-30), incluyendo el alcance documentado en OpenSpec: alta/edición, validación y detección visual de cambios, control de envío, estados y publicación, refresco del catálogo y autorización. Esta es evidencia informada por el propietario, no una ejecución nueva del agente.
+- La tercera etapa se registró en el commit funcional local `d840d31`. La cuarta etapa se registró en el commit funcional local `07a0d7d`; categorías e imágenes se continúan en la quinta etapa.
+
+## Quinta etapa de refactorización arquitectónica — 2026-12-30
+
+**Estado:** categorías e imágenes administrativas reorganizadas por funcionalidad; regresión automatizada aprobada. El propietario confirma QA satisfactorio de categorías, imágenes y refresco automático.
+
+- `CategoryManager` pasó a `features/admin/categories/components/CategoryManager.jsx`; `useAdminCategories.js` concentra carga, formulario, creación/edición y activación/desactivación. `ProductImageManager` pasó a `features/admin/images/components/ProductImageManager.jsx`; `useAdminProductImages.js` concentra carga, validación de presencia del archivo, subida, selección principal, eliminación, estados pendientes y errores.
+- Ambas features exponen sus entradas en `features/admin/{categories,images}/index.js` y se integran desde el export público de `features/admin`. `App.jsx` conserva la coordinación de navegación, token y refresco del catálogo/categorías; quedó en **253 líneas antes y 253 después**. No se cambiaron CSS, servicios, API, backend, base de datos ni dependencias.
+- Regresión del 2026-12-30: backend **5 suites / 72 tests**, frontend lint y build aprobados; OpenSpec estricto (**7/7**) y `git diff --check` aprobados.
+- QA manual: el propietario confirma como satisfactorias las pruebas de categorías, imágenes y refresco automático (2026-12-30). Es evidencia informada por el propietario, no una nueva ejecución del agente. La verificación post-hook de una URL de imagen rota permanece pendiente en OpenSpec 2.8: no hay evidencia específica para ese caso y la aprobación de esta etapa no la incluye.
+- Las etapas de productos y categorías/imágenes quedaron registradas en los commits funcionales locales `07a0d7d` y `c536f9e`, respectivamente.
+
+## Tercera etapa de refactorización arquitectónica — 2026-12-16
+
+**Estado:** extracción de `useProductDetail` implementada y revisada; regresión automatizada aprobada. El propietario confirma siete pruebas manuales de esta etapa. La verificación post-hook de una URL de imagen rota queda pendiente.
+
+- El hook coordina en paralelo una solicitud de detalle y una de galería por `productId`, conserva carga/error separados y selecciona la imagen principal disponible. La limpieza del efecto evita aplicar respuestas tardías tras cambiar de producto. La revisión confirmó una pareja de solicitudes por montaje/cambio de producto, sin refetch adicional; React StrictMode puede repetir efectos en desarrollo, como ya ocurría con la lógica original.
+- `ProductDetail` queda enfocado en presentación y conserva `ImageWithFallback`, el control de favoritos y el enlace de WhatsApp. `App.jsx` no cambió: queda en **260 líneas antes y después** y mantiene el estado de navegación/contexto del catálogo.
+- Regresión del 2026-12-16: backend **5 suites / 72 tests**, frontend lint y build aprobados. OpenSpec `validate --all --strict` (**7/7**) y `git diff --check` aprobados.
+- QA manual: el propietario confirma siete pruebas satisfactorias. Evidencia especificada: placeholder cuando no hay imagen, error de conexión `Failed to fetch` y otras cinco pruebas satisfactorias. No consta una verificación de URL de imagen rota posterior a la extracción. Se intentó comprobarla con Computer Use, pero Chrome reportó entrada del usuario y cambió a Gmail; se detuvo la interacción sin modificar datos. Esa verificación queda pendiente.
+- Revisión de errores: un fallo de ficha se muestra en el detalle; un fallo de galería conserva la ficha y se informa por separado. El servicio existente entrega errores `Error` con mensaje. Mejora futura de UX registrada: sustituir `Failed to fetch` por un mensaje amigable en español y evaluar un botón «Reintentar»; no se implementa en esta etapa.
+- Sin cambios de API, backend, base de datos, servicios existentes, contratos ni dependencias. La extracción se registra en un commit funcional separado antes de iniciar la cuarta etapa.
+## Segunda etapa de refactorización arquitectónica — 2026-12-15
+
+**Estado:** extracción de catálogo, favoritos y comparación aplicada; regresión automatizada aprobada y seis pruebas manuales de etapa 2 confirmadas por el propietario el 2026-12-16. No se ejecutaron mutaciones ni se cambió el almacenamiento preexistente.
+
+- `App.jsx`: **478 → 260 líneas**. `useCatalog` concentra carga de catálogo/categorías, filtros, reinicio de página, corrección de página fuera de rango y refresco; `CatalogPage` presenta filtros, resultados, errores y paginación. El hook permanece montado en `App` para conservar filtros y página al navegar al detalle.
+- `useFavorites` conserva la clave existente `showroom-leather:favorites:v1`; `useFavoriteProducts` carga fichas guardadas y `useProductComparison` limita selección a tres. `ProductComparison` queda como presentación. El estado de comparación permanece en la vista de favoritos, como antes.
+- Se reorganizaron `ProductCard` y `ProductDetail` en `features/products` con export público; `FavoritesPage` y comparación quedan en `features/favorites`; la vista de catálogo y `useCatalog` en `features/catalog`. Se reutilizaron los servicios actuales sin mover ni cambiar sus contratos.
+- QA manual: el propietario confirma **seis pruebas satisfactorias de la segunda etapa** (2026-12-16). Esta evidencia corresponde a confirmación del propietario, no a una nueva ejecución automatizada del agente. En la observación anterior con Computer Use se vieron 9 productos, filtros, paginación y 1 favorito preexistente; se detuvo la interacción al detectarse entrada del usuario.
+- Regresión: backend **5 suites / 72 tests**, frontend lint, build, OpenSpec `validate --all --strict` (**7/7**) y `git diff --check` aprobados.
+- Al cierre de la segunda etapa, `useProductDetail` seguía pendiente; su extracción se implementa y registra en la tercera etapa. Sin dependencias nuevas, cambios de API/base de datos ni alteraciones visuales intencionales.
+## Primera etapa de refactorización arquitectónica — 2026-12-15
+
+**Estado:** extracción incremental aplicada; validación automatizada aprobada; el propietario confirma posteriormente cinco pruebas manuales satisfactorias de esta etapa.
+
+- Baseline previa y regresión posterior: backend **5 suites / 72 tests aprobados**, frontend lint y build aprobados; OpenSpec `validate --all --strict` aprobada (**7/7**) y `git diff --check` limpio.
+- `App.jsx`: **588 → 478 líneas**. Se extrajeron navegación Hash (`frontend/src/app/navigation/useHashNavigation.js`), layout público y administrativo (`frontend/src/app/layouts/`) y sesión/autenticación (`frontend/src/features/admin/auth/hooks/useAdminSession.js`). Sin dependencias, cambios de API, base de datos ni diseño.
+- Catálogo, favoritos, detalle y estado de vistas administrativas siguen en `App.jsx` como parte del refactor incremental; sus extracciones permanecen pendientes en OpenSpec.
+- QA durante la primera ejecución mediante Computer Use: **BLOCKED** por `failed to activate captured window` y host de navegador no disponible. Posteriormente el propietario confirmó **cinco pruebas manuales de la primera etapa satisfactorias**; esa aprobación se registra como evidencia informada por el propietario, no como ejecución propia.
+- No se modificaron ni incluyeron `showroom-documentacion.tar.gz`; no se realizó commit, push ni archive.
+
 
 ## Validación del formulario administrativo — 2026-12-15
 
@@ -826,3 +928,31 @@ Cloudinary: los recorridos de tests revisados usan mock de upload y delete con p
 Sin cambios funcionales, de dependencias, lockfiles, E2E ni sdd-check.ps1. Los cuatro commits temporales solo tocaron el workflow y se revirtieron; main local y remoto consultado siguen en f786078. `git diff main HEAD` vacío. OpenSpec strict y git diff --check aprobados. Detalle de la revisión registrado en tasks.md.
 
 **Cierre funcional — 2026-09-18:** el developer confirmó Jira Done/Listo, actualizado manualmente por él; 4.2 completada con esa confirmación externa. Total: 12/12 tareas completas. CI validado por push y pull_request, fallos controlados backend/frontend comprobados y revertidos, QA de infraestructura aprobado. Change listo para archive una vez registrada mediante commit autorizado la evidencia documental pendiente, conforme al workflow del proyecto. El PR y la rama se conservan para revisión. Esta actualización no realiza commit, push, merge, cierre de PR, eliminación de rama, archive ni modificación externa de Jira.
+
+## Checklist de regresión y ubicación de servicios HTTP — 2026-12-31
+
+**Estado:** tareas OpenSpec 1.3 y 3.3 implementadas; validación automatizada aprobada. No se cambió el comportamiento ni se ejecutó una nueva ronda de Computer Use en esta sesión.
+
+- Se creó `docs/sdd/REGRESSION-CHECKLIST.md` con catálogo, filtros/paginación, detalle/galería, favoritos/comparación, WhatsApp sin envío, autenticación/autorización, administración, errores/fallback, responsive, hover/focus/disabled, referencias visuales verificables, comandos y registro PASS/FAIL/BLOCKED. Se aclara que las nueve aprobaciones visuales del propietario no tienen capturas versionadas; no se inventó evidencia. La URL rota sí cuenta con verificación específica en 2.8 registrada arriba.
+- Servicios reorganizados: producto e imágenes en `frontend/src/features/products/services/`; auth en `features/admin/auth/services/`; contacto en `features/contact/services/`; categorías en `shared/services/` por consumo desde catálogo y administración; único transporte en `shared/api/apiClient.js`. `features/products/index.js` expone las funciones consumidas por otras features. Se retiró el directorio global vacío `frontend/src/services/`.
+- Revisión estática: no quedan referencias al árbol anterior. Los únicos cambios internos de servicios son rutas de importación a `apiClient`; endpoints, métodos, headers/tokens, payloads, fallback messages y errores se mantuvieron. Las features administrativas/catálogo/favoritos consumen el índice público para APIs de producto; el detalle usa servicios internos del mismo feature. No se añadieron dependencias ni se modificaron backend, API o base de datos.
+- Validación final: backend **5 suites / 72 tests** aprobados; ESLint aprobado; build Vite aprobado (57 módulos); OpenSpec strict **7/7** aprobado; `git diff --check` pasó tras quitar un espacio en blanco final del design. Git reporta avisos de normalización LF/CRLF, sin errores de whitespace en la validación final.
+- QA manual adicional: no se repitió Computer Use; el movimiento no cambia lógica HTTP y build/import resolution pasó. Para una comprobación final opcional, usar el checklist en modo no destructivo: cargar catálogo y detalle/galería, consultar favoritos y abrir panel autenticado sin mutaciones. No se requieren altas, bajas ni cambios de Cloudinary.
+- Current State: rama `refactor/showroom-architecture`. Se preservó el untracked `showroom-documentacion.tar.gz`; no se realizó commit, push, merge ni archive. El change queda con sus tareas 1.3 y 3.3 completadas y las validaciones de cierre automatizadas satisfactorias; no fue archivado.
+
+## Validación final y aprobación del cierre — 2026-12-31
+
+**Estado:** el propietario aprueba el cierre de `refactor-showroom-architecture` dentro del alcance acordado; CSS Modules queda postergado. Todas las tareas están completas y la verificación automatizada final pasó.
+
+- QA manual adicional: el propietario confirma **ocho pruebas satisfactorias del Smoke Test de servicios HTTP**. Se registra como evidencia informada por el propietario; no se atribuye una ejecución nueva del agente ni se inventa el desglose de casos.
+- Suite backend en el entorno aislado configurado por `backend/.env.test`: **5 suites y 72 tests aprobados**. El runner confirmó sus guardas de `showroom_test`/`showroom_test_user` y marcadores Cloudinary de testing; no se imprimieron valores secretos. ESLint aprobado; build Vite aprobado (57 módulos); OpenSpec strict **8/8** aprobado tras normalizar la spec consolidada a `## Requirements`; `git diff --check` aprobado. La primera validación estricta posterior a la copia de la delta detectó el encabezado delta en la spec principal; se corrigió antes de continuar y la validación repetida aprobó.
+- OpenSpec: todos los checkboxes de `tasks.md` están completos. La spec nueva `showroom-architecture` se consolidó en `openspec/specs/`; el cambio aún permanece activo hasta su archive autorizado.
+- Current State tras `git fetch origin`: rama `refactor/showroom-architecture`, inicialmente cinco commits ahead y cero behind de `origin/main`; todavía sin rama/upstream remoto de feature. No se tocaron base de desarrollo ni Cloudinary, ni se añadieron dependencias. `.env.test` y `frontend/.env` siguen ignorados y fuera del diff; `showroom-documentacion.tar.gz` sigue untracked y preservado.
+- Pendiente de esta secuencia autorizada: crear el commit funcional, archivar el change y consolidar ese resultado en un commit documental separado; después publicar la rama con upstream y consultar Actions. CSS Modules, Mobile First, UI/UX y React Icons continúan fuera del alcance de esta refactorización.
+
+## Commit funcional y archive OpenSpec — 2026-12-31
+
+- Commit funcional autorizado: `9179637` (`refactor: finalize showroom architecture restructuring`). Contiene la refactorización, checklist, evidencia de QA y todas las tareas completadas. La spec consolidada se mantiene en su commit documental separado.
+- La spec `showroom-architecture` se sincronizó a `openspec/specs/showroom-architecture/spec.md`, normalizando el encabezado principal a `## Requirements`; la validación estricta posterior pasó con **8/8 specs**.
+- Se archivó el change completo en `openspec/changes/archive/2026-12-31-refactor-showroom-architecture/`. CSS Modules sigue postergado explícitamente; no es una tarea incompleta de este change.
+- No se incluyeron `.env.test`, `frontend/.env` ni `showroom-documentacion.tar.gz`. El tarball permanece local y sin seguimiento.
