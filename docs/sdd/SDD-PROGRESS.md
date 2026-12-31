@@ -9,7 +9,17 @@
 - Se preservan los servicios HTTP existentes y sus métodos/payloads, validaciones actuales, detección de cambios, refresco de catálogo después de guardar, manejo de 401/403 y bloqueo de envío repetido; se agregó un guard síncrono con `useRef` además del estado `loading` del formulario.
 - Regresión ejecutada el 2026-12-16: backend **5 suites / 72 tests**, frontend lint y build aprobados; `openspec validate --all --strict` (**7/7**) y `git diff --check` aprobados. No se agregaron dependencias y no se modificaron backend, API o base de datos.
 - QA manual: el propietario confirma **nueve pruebas satisfactorias** de administración de productos (2026-12-30), incluyendo el alcance documentado en OpenSpec: alta/edición, validación y detección visual de cambios, control de envío, estados y publicación, refresco del catálogo y autorización. Esta es evidencia informada por el propietario, no una ejecución nueva del agente.
-- La tercera etapa se registró en el commit funcional local `d840d31`. La cuarta etapa se prepara en un commit funcional separado; categorías e imágenes siguen fuera de esta etapa.
+- La tercera etapa se registró en el commit funcional local `d840d31`. La cuarta etapa se registró en el commit funcional local `07a0d7d`; categorías e imágenes se continúan en la quinta etapa.
+
+## Quinta etapa de refactorización arquitectónica — 2026-12-30
+
+**Estado:** categorías e imágenes administrativas reorganizadas por funcionalidad; regresión automatizada aprobada. El propietario confirma QA satisfactorio de categorías, imágenes y refresco automático.
+
+- `CategoryManager` pasó a `features/admin/categories/components/CategoryManager.jsx`; `useAdminCategories.js` concentra carga, formulario, creación/edición y activación/desactivación. `ProductImageManager` pasó a `features/admin/images/components/ProductImageManager.jsx`; `useAdminProductImages.js` concentra carga, validación de presencia del archivo, subida, selección principal, eliminación, estados pendientes y errores.
+- Ambas features exponen sus entradas en `features/admin/{categories,images}/index.js` y se integran desde el export público de `features/admin`. `App.jsx` conserva la coordinación de navegación, token y refresco del catálogo/categorías; quedó en **253 líneas antes y 253 después**. No se cambiaron CSS, servicios, API, backend, base de datos ni dependencias.
+- Regresión del 2026-12-30: backend **5 suites / 72 tests**, frontend lint y build aprobados; OpenSpec estricto (**7/7**) y `git diff --check` aprobados.
+- QA manual: el propietario confirma como satisfactorias las pruebas de categorías, imágenes y refresco automático (2026-12-30). Es evidencia informada por el propietario, no una nueva ejecución del agente. La verificación post-hook de una URL de imagen rota permanece pendiente en OpenSpec 2.8: no hay evidencia específica para ese caso y la aprobación de esta etapa no la incluye.
+- La etapa de productos quedó en el commit local `07a0d7d`; esta etapa de categorías/imágenes queda sin commit, según la instrucción.
 
 ## Tercera etapa de refactorización arquitectónica — 2026-12-16
 

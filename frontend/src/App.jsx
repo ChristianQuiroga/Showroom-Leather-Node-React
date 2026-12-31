@@ -11,15 +11,15 @@ import {
   useHashNavigation,
 } from "./app/navigation/useHashNavigation.js";
 import {
+  CategoryManager,
   ProductForm,
   ProductManager,
+  ProductImageManager,
   useAdminProductManagement,
   useAdminSession,
 } from "./features/admin/index.js";
 
 import Login from "./pages/Login.jsx";
-import CategoryManager from "./pages/CategoryManager.jsx";
-import ProductImageManager from "./pages/ProductImageManager.jsx";
 
 import { getContact } from "./services/contactService.js";
 

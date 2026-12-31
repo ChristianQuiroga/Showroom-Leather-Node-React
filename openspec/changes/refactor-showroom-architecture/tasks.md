@@ -29,6 +29,8 @@
 - [ ] 3.4 Mantener Context fuera de la primera extracción; reconsiderar `AdminSessionContext` solo si el árbol resultante muestra prop drilling entre varias capas, y verificarlo con una justificación y prueba de rerender/flujo si se incorpora.
 - [x] 3.5 Reorganizar la gestión de productos bajo `features/admin/products`; extraer estado/guardado/validación del formulario, carga/acciones de la lista y estado de vistas de productos en App, preservando callbacks, permisos y contratos existentes.
 - [x] 3.6 Registrar las nueve pruebas manuales de administración de productos confirmadas como satisfactorias por el propietario el 2026-12-30; incluyen los flujos de alta/edición, validaciones, cambios de estado/publicación y actualización del catálogo definidos para la etapa.
+- [x] 3.7 Reorganizar categorías e imágenes administrativas bajo features separadas; extraer carga, CRUD/estado de categorías y carga/subida/selección principal/eliminación de imágenes a hooks cohesivos que reutilizan los servicios existentes.
+- [x] 3.8 Registrar la confirmación del propietario de QA satisfactorio de categorías, imágenes y refresco automático (2026-12-30); esta evidencia no cubre la verificación post-hook específica de URL de imagen rota de la tarea 2.8.
 
 ## 4. Aislar estilos
 
