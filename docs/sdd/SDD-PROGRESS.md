@@ -1,5 +1,16 @@
 # Showroom Leather — SDD Progress
 
+## Cuarta etapa de refactorización arquitectónica — 2026-12-16
+
+**Estado:** gestión administrativa de productos reorganizada y separada por responsabilidades; validación automatizada aprobada. El propietario confirma nueve pruebas manuales satisfactorias el 2026-12-30.
+
+- `ProductForm` y `ProductManager` se ubican en `frontend/src/features/admin/products/components/`. El formulario delega estado y operaciones a `hooks/useProductForm.js`, y reglas puras/mensajes de validación a `validation/productForm.js`. El gestor delega carga, activación/desactivación y mensajes a `hooks/useAdminProductList.js` y conserva sus controles de presentación.
+- `useAdminProductManagement.js` concentra el estado del formulario de producto, producto editado y filtros/página del gestor que antes residía en `App.jsx`. `App` mantiene composición, layouts y coordinación con sesión/catálogo/categorías/imágenes. El componente pasó de **260 a 253 líneas**; `ProductForm` pasó de 404 a 244 líneas y `ProductManager` de 264 a 188 líneas. Sin cambios de CSS ni de diseño.
+- Se preservan los servicios HTTP existentes y sus métodos/payloads, validaciones actuales, detección de cambios, refresco de catálogo después de guardar, manejo de 401/403 y bloqueo de envío repetido; se agregó un guard síncrono con `useRef` además del estado `loading` del formulario.
+- Regresión ejecutada el 2026-12-16: backend **5 suites / 72 tests**, frontend lint y build aprobados; `openspec validate --all --strict` (**7/7**) y `git diff --check` aprobados. No se agregaron dependencias y no se modificaron backend, API o base de datos.
+- QA manual: el propietario confirma **nueve pruebas satisfactorias** de administración de productos (2026-12-30), incluyendo el alcance documentado en OpenSpec: alta/edición, validación y detección visual de cambios, control de envío, estados y publicación, refresco del catálogo y autorización. Esta es evidencia informada por el propietario, no una ejecución nueva del agente.
+- La tercera etapa se registró en el commit funcional local `d840d31`. La cuarta etapa se prepara en un commit funcional separado; categorías e imágenes siguen fuera de esta etapa.
+
 ## Tercera etapa de refactorización arquitectónica — 2026-12-16
 
 **Estado:** extracción de `useProductDetail` implementada y revisada; regresión automatizada aprobada. El propietario confirma siete pruebas manuales de esta etapa. La verificación post-hook de una URL de imagen rota queda pendiente.

@@ -18,7 +18,7 @@
 - [x] 2.4 Extraer `useAdminSession` para restauración, expiración, login, logout y errores 401/403; verificar acceso protegido, permisos y cierre por sesión inválida.
 - [x] 2.5 Extraer `useFavorites`, `useFavoriteProducts` y `useProductComparison` para persistencia, carga de favoritos y selección de hasta tres; verificar localStorage y comparación según la aprobación manual del propietario para la etapa 2.
 - [x] 2.6 Extraer `useProductDetail` para carga de detalle/galería, selección de imagen y errores, reutilizando una solicitud de ficha y otra de galería por producto.
-- [x] 2.7 Registrar la regresión manual post-hook confirmada por el propietario: placeholder de imagen no disponible, error de conexión `Failed to fetch` y cinco pruebas funcionales adicionales satisfactorias; confirmar detalle, galería, favoritos, WhatsApp y retorno al catálogo según el alcance de la evidencia informada.
+- [x] 2.7 Registrar la confirmación del propietario de siete pruebas manuales post-hook: placeholder cuando no hay imagen, error de conexión `Failed to fetch` y otras cinco pruebas satisfactorias (sin desglose individual en la evidencia recibida).
 - [ ] 2.8 Verificar específicamente, después de extraer el hook, una URL de imagen rota y confirmar que se muestra el fallback.
 
 ## 3. Organizar módulos por funcionalidad
@@ -27,6 +27,8 @@
 - [ ] 3.2 Mover gestión administrativa, login, categorías e imágenes a módulos cohesivos, conservando props y contratos; verificar formularios, validaciones, mutaciones y errores administrativos.
 - [ ] 3.3 Ubicar servicios HTTP y validaciones con su dominio y conservar un único `shared/api/apiClient.js`; verificar que servicios de dominio no dupliquen transporte ni manejo base de autenticación/errores.
 - [ ] 3.4 Mantener Context fuera de la primera extracción; reconsiderar `AdminSessionContext` solo si el árbol resultante muestra prop drilling entre varias capas, y verificarlo con una justificación y prueba de rerender/flujo si se incorpora.
+- [x] 3.5 Reorganizar la gestión de productos bajo `features/admin/products`; extraer estado/guardado/validación del formulario, carga/acciones de la lista y estado de vistas de productos en App, preservando callbacks, permisos y contratos existentes.
+- [x] 3.6 Registrar las nueve pruebas manuales de administración de productos confirmadas como satisfactorias por el propietario el 2026-12-30; incluyen los flujos de alta/edición, validaciones, cambios de estado/publicación y actualización del catálogo definidos para la etapa.
 
 ## 4. Aislar estilos
 

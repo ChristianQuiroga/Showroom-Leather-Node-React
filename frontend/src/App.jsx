@@ -10,11 +10,14 @@ import {
   isAdminHash,
   useHashNavigation,
 } from "./app/navigation/useHashNavigation.js";
-import { useAdminSession } from "./features/admin/index.js";
+import {
+  ProductForm,
+  ProductManager,
+  useAdminProductManagement,
+  useAdminSession,
+} from "./features/admin/index.js";
 
 import Login from "./pages/Login.jsx";
-import ProductForm from "./pages/ProductForm.jsx";
-import ProductManager from "./pages/ProductManager.jsx";
 import CategoryManager from "./pages/CategoryManager.jsx";
 import ProductImageManager from "./pages/ProductImageManager.jsx";
 
@@ -22,42 +25,34 @@ import { getContact } from "./services/contactService.js";
 
 import "./App.css";
 
-const createInitialProductManagerState = () => ({
-  search: "",
-  status: "",
-  categoryId: "",
-  page: 1,
-});
-
 function App() {
   const [selectedProductId, setSelectedProductId] = useState(null);
   const [showFavorites, setShowFavorites] = useState(false);
   const [detailFromFavorites, setDetailFromFavorites] = useState(false);
   const [contactUrl, setContactUrl] = useState("");
-  const [showProductForm, setShowProductForm] = useState(false);
-  const [editingProduct, setEditingProduct] = useState(null);
   const [showCategoryManager, setShowCategoryManager] = useState(false);
-  const [productManagerState, setProductManagerState] = useState(
-    createInitialProductManagerState,
-  );
   const [imageProductId, setImageProductId] = useState(null);
   const returnToCollectionRef = useRef(false);
   const catalog = useCatalog();
   const { favoriteIds, toggleFavorite } = useFavorites();
 
-  const resetProductManagerState = useCallback(() => {
-    setProductManagerState(createInitialProductManagerState());
-  }, []);
+  const adminProducts = useAdminProductManagement();
+  const {
+    showProductForm,
+    editingProduct,
+    managerState: productManagerState,
+    setManagerState: setProductManagerState,
+    resetViews: resetAdminProductViews,
+  } = adminProducts;
 
   const resetAdminViews = useCallback(() => {
-    setShowProductForm(false);
-    setEditingProduct(null);
+    resetAdminProductViews();
     setShowCategoryManager(false);
     setImageProductId(null);
-  }, []);
+  }, [resetAdminProductViews]);
 
   const adminSession = useAdminSession({
-    resetProductManagerState,
+    resetProductManagerState: adminProducts.resetManagerState,
     resetAdminViews,
     clearHash: clearLocationHash,
     isAdminRoute: isAdminHash,
@@ -98,8 +93,7 @@ function App() {
 
   const showAdminSection = (section) => {
     if (showCategoryManager) catalog.refreshCategories();
-    setShowProductForm(section === "new");
-    setEditingProduct(null);
+    adminProducts.showSection(section);
     setShowCategoryManager(section === "categories");
     setImageProductId(null);
   };
@@ -164,8 +158,7 @@ function App() {
           product={editingProduct}
           onSaved={catalog.refreshCatalog}
           onBack={() => {
-            setShowProductForm(false);
-            setEditingProduct(null);
+            adminProducts.closeForm();
           }}
         />
       </AdminLayout>
@@ -222,7 +215,7 @@ function App() {
           categories={catalog.categories}
           managerState={productManagerState}
           onManagerStateChange={setProductManagerState}
-          onEdit={(product) => { setEditingProduct(product); setShowProductForm(true); }}
+          onEdit={adminProducts.editProduct}
           onManageImages={(productId) => setImageProductId(productId)}
         />
       </AdminLayout>

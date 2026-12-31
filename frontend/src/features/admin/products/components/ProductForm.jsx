@@ -1,23 +1,4 @@
-import { useState } from "react";
-
-import {
-  createProduct,
-  updateProduct,
-} from "../services/productService.js";
-
-const createFormState = (product) => ({
-  name: product?.name || "",
-  description: product?.description || "",
-  categoryId: product?.category_id || "",
-  material: product?.material || "",
-  color: product?.color || "",
-  size: product?.size || "",
-  price: product?.price || "",
-  stock: product?.stock ?? "",
-  status: product?.status || "available",
-  isFeatured: product?.is_featured || false,
-  isPublished: product?.is_published ?? true,
-});
+import { useProductForm } from "../hooks/useProductForm.js";
 
 function ProductForm({
   token,
@@ -28,161 +9,20 @@ function ProductForm({
   onAuthError,
 }) {
   const productId = product?.id;
-  const [form, setForm] = useState(() => createFormState(product));
-
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-  const [fieldErrors, setFieldErrors] = useState({});
-  const [loading, setLoading] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [originalForm, setOriginalForm] = useState(() =>
-    product ? createFormState(product) : null,
-  );
-
-  const hasChanges =
-    productId &&
-    originalForm &&
-    JSON.stringify(form) !== JSON.stringify(originalForm);
-
-  const isFieldChanged = (fieldName) => {
-    if (!productId || !originalForm) {
-      return false;
-    }
-
-    return form[fieldName] !== originalForm[fieldName];
-  };
-
-  const handleInvalid = (event) => {
-    const field = event.target;
-    const emptyMessages = {
-      name: "Ingresá el nombre del producto.",
-      categoryId: "Seleccioná una categoría activa.",
-      material: "Ingresá el material del producto.",
-      color: "Ingresá el color del producto.",
-      size: "Ingresá el talle del producto.",
-      price: "Ingresá un precio mayor que cero.",
-      stock: "Ingresá un stock entero mayor o igual a cero.",
-    };
-    let fieldMessage = emptyMessages[field.name] || "Revisá este campo.";
-
-    if (field.validity.rangeUnderflow && field.name === "price") {
-      fieldMessage = "El precio debe ser mayor que cero.";
-    } else if (field.validity.stepMismatch && field.name === "stock") {
-      fieldMessage = "El stock debe ser un número entero.";
-    }
-
-    field.setCustomValidity(fieldMessage);
-    setFieldErrors((prev) => ({ ...prev, [field.name]: fieldMessage }));
-    setError("Corregí los campos indicados antes de guardar el producto.");
-  };
-
-  const handleChange = (event) => {
-    const { name, value, type, checked } = event.target;
-    event.target.setCustomValidity("");
-    setError("");
-
-    setForm((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
-    setFieldErrors((prev) => ({ ...prev, [name]: "" }));
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    setMessage("");
-    setError("");
-    setSaved(false);
-
-    const validationErrors = {};
-    if (!form.name.trim()) {
-      validationErrors.name = "Ingresá el nombre del producto.";
-    }
-    const category = categories.find(
-      (item) => String(item.id) === String(form.categoryId),
-    );
-    if (!category || category.is_active === false) {
-      validationErrors.categoryId = "Seleccioná una categoría activa.";
-    }
-    if (!form.material.trim()) {
-      validationErrors.material = "Ingresá el material del producto.";
-    }
-    if (!form.color.trim()) {
-      validationErrors.color = "Ingresá el color del producto.";
-    }
-    if (!form.size.trim()) {
-      validationErrors.size = "Ingresá el talle del producto.";
-    }
-    if (!Number.isFinite(Number(form.price)) || Number(form.price) <= 0) {
-      validationErrors.price = "El precio debe ser mayor que cero.";
-    }
-    if (!Number.isInteger(Number(form.stock)) || Number(form.stock) < 0) {
-      validationErrors.stock =
-        "El stock debe ser un número entero mayor o igual a cero.";
-    }
-
-    if (Object.keys(validationErrors).length > 0) {
-      setFieldErrors(validationErrors);
-      setError("Corregí los campos indicados antes de guardar el producto.");
-      return;
-    }
-
-    setFieldErrors({});
-    setLoading(true);
-
-    try {
-      const product = {
-        ...form,
-        categoryId: Number(form.categoryId),
-        price: Number(form.price),
-        stock: Number(form.stock),
-      };
-
-      const response = productId
-        ? await updateProduct(productId, product, token)
-        : await createProduct(product, token);
-
-      setMessage(
-        response.message ||
-          (productId
-            ? "Producto actualizado correctamente"
-            : "Producto creado correctamente"),
-      );
-
-      if (productId) {
-        setOriginalForm({ ...form });
-      }
-
-      setSaved(true);
-
-      if (onSaved) {
-        onSaved();
-      }
-
-      if (!productId) {
-        setForm({
-          name: "",
-          description: "",
-          categoryId: "",
-          material: "",
-          color: "",
-          size: "",
-          price: "",
-          stock: "",
-          status: "available",
-          isFeatured: false,
-          isPublished: true,
-        });
-      }
-    } catch (error) {
-      onAuthError?.(error);
-      setError(error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  const {
+    form,
+    message,
+    error,
+    fieldErrors,
+    loading,
+    saved,
+    hasChanges,
+    isFieldChanged,
+    handleInvalid,
+    handleChange,
+    handleSubmit,
+    continueEditing,
+  } = useProductForm({ token, categories, product, onSaved, onAuthError });
   return (
     <main className="product-form-page">
       <section className="product-form-card">
@@ -390,7 +230,7 @@ function ProductForm({
 
           {productId && saved && (
             <div className="edit-actions">
-              <button type="button" onClick={() => setSaved(false)}>
+              <button type="button" onClick={continueEditing}>
                 Seguir editando
               </button>
             </div>
